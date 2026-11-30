@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /assets-v2/equipe-chiasson-defrancesco-1200.webp
+Disallow: /assets-v2/equipe-chiasson-defrancesco-1600.webp
 
 User-agent: GPTBot
 Allow: /
