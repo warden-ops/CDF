@@ -36,3 +36,28 @@ support@shuffle.dev
 
 We use placeholders from https://unsplash.com/
 <!-- Relance du déploiement GitHub Pages, 2026-11-10 -->
+
+## IndexNow
+
+La clé publique est le fichier `a0e74cb6268768dd355b21e257e1eb30.txt` à la racine du site. Il doit rester accessible à `https://chiassondefrancesco.ca/a0e74cb6268768dd355b21e257e1eb30.txt` et ne contenir que la clé.
+
+Aucun ping n'est envoyé depuis le dépôt. Pour signaler une URL après une mise à jour, une requête GET suffit :
+
+```
+https://api.indexnow.org/indexnow?url=https%3A%2F%2Fchiassondefrancesco.ca%2F&key=a0e74cb6268768dd355b21e257e1eb30
+```
+
+Pour plusieurs URL, un POST JSON vers `https://api.indexnow.org/indexnow` :
+
+```json
+{
+  "host": "chiassondefrancesco.ca",
+  "key": "a0e74cb6268768dd355b21e257e1eb30",
+  "keyLocation": "https://chiassondefrancesco.ca/a0e74cb6268768dd355b21e257e1eb30.txt",
+  "urlList": [
+    "https://chiassondefrancesco.ca/"
+  ]
+}
+```
+
+Remplacez `url` ou `urlList` par les pages https modifiées, sans www.
