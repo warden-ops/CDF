@@ -189,7 +189,7 @@ function callCard() {
     },
     {
       name: 'Jade Sirois',
-      title: 'Courtière immobilière résidentiel',
+      title: 'Courtière immobilière résidentielle',
       phone: '819-434-2652',
       tel: '+18194342652',
       src: '/assets-v2/jade.webp',
