@@ -42,7 +42,17 @@ L'équipe réunit Pierre-Olivier Chiasson, Marco De Francesco et Jade Sirois. Bu
 - [Lennoxville](https://chiassondefrancesco.ca/regions/lennoxville.html)
 - [Rock Forest](https://chiassondefrancesco.ca/regions/rock-forest.html)
 - [Mont-Bellevue](https://chiassondefrancesco.ca/regions/mont-bellevue.html)
-- [Brompton](https://chiassondefrancesco.ca/regions/brompton.html)
+- [Brompton (Bromptonville)](https://chiassondefrancesco.ca/regions/brompton.html)
+- [Ascot Corner](https://chiassondefrancesco.ca/regions/ascot-corner.html)
+- [Valcourt](https://chiassondefrancesco.ca/regions/valcourt.html)
+- [East Angus](https://chiassondefrancesco.ca/regions/east-angus.html)
+- [Stoke](https://chiassondefrancesco.ca/regions/stoke.html)
+- [Saint-Denis-de-Brompton](https://chiassondefrancesco.ca/regions/saint-denis-de-brompton.html)
+- [Sainte-Catherine-de-Hatley](https://chiassondefrancesco.ca/regions/sainte-catherine-de-hatley.html)
+- [Saint-Élie (Sherbrooke)](https://chiassondefrancesco.ca/regions/saint-elie.html)
+- [Deauville (Sherbrooke)](https://chiassondefrancesco.ca/regions/deauville.html)
+- [Vieux-Nord (Sherbrooke)](https://chiassondefrancesco.ca/regions/vieux-nord.html)
+- [Arrondissement Brompton–Rock Forest–Saint-Élie–Deauville](https://chiassondefrancesco.ca/regions/brompton-rock-forest-saint-elie-deauville.html)
 
 ## Key region pages
 
