@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T01:12:19.042411+00:00",
+  "generatedAt": "2026-12-08T23:00:47.553254+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -36,19 +36,10 @@
     "28409515",
     "28699947"
   ],
-  "removedListings": [
-    "19533255"
-  ],
-  "prunedPages": [
-    "/home/runner/work/CDF/CDF/ca/qc/sherbrooke/rock-forest/1223-rue-mansourati/index.html",
-    "/home/runner/work/CDF/CDF/prop-1223-rue-mansourati-sherbrooke-19533255.html",
-    "proprietes.html:/ca/qc/sherbrooke/rock-forest/1223-rue-mansourati/"
-  ],
+  "removedListings": [],
+  "prunedPages": [],
   "maxListings": 30,
-  "removedStale": [
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/19533255",
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/19533255.jpg"
-  ],
+  "removedStale": [],
   "listings": [
     {
       "id": "25394249",
