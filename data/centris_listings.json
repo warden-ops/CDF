@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T19:48:27.828921+00:00",
+  "generatedAt": "2026-12-08T01:12:19.042411+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -16,7 +16,7 @@
     "agentUrl": "https://www.remax-quebec.com/fr/courtiers-immobiliers/p-o.chiasson",
     "viewAllUrl": "https://www.remax-quebec.com/fr/resultats?BrokerId=24115&Sold=0",
     "fallback": null,
-    "discoveredCount": 15,
+    "discoveredCount": 14,
     "protectedUls": [],
     "syncLimited": false
   },
@@ -27,7 +27,6 @@
     "16311471",
     "17095739",
     "17958008",
-    "19533255",
     "19680229",
     "20820663",
     "20828105",
@@ -37,59 +36,20 @@
     "28409515",
     "28699947"
   ],
-  "removedListings": [],
-  "prunedPages": [],
+  "removedListings": [
+    "19533255"
+  ],
+  "prunedPages": [
+    "/home/runner/work/CDF/CDF/ca/qc/sherbrooke/rock-forest/1223-rue-mansourati/index.html",
+    "/home/runner/work/CDF/CDF/prop-1223-rue-mansourati-sherbrooke-19533255.html",
+    "proprietes.html:/ca/qc/sherbrooke/rock-forest/1223-rue-mansourati/"
+  ],
   "maxListings": 30,
-  "removedStale": [],
+  "removedStale": [
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/19533255",
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/19533255.jpg"
+  ],
   "listings": [
-    {
-      "id": "19533255",
-      "propertyUrl": "https://www.centris.ca/fr/propriete~a-vendre/19533255",
-      "ogTitle": "Maison &#xE0; vendre &#xE0; Sherbrooke (Brompton/Rock Forest/Saint-&#xC9;lie/Deauville)",
-      "ogImage": "https://mspublic.centris.ca/media.ashx?id=ADDD250DAEE910ADDDDDDDDDD1&t=pi&w=1260&h=1024&sm=c",
-      "price": null,
-      "photos": [
-        "01.jpg",
-        "02.jpg",
-        "03.jpg",
-        "04.jpg",
-        "05.jpg",
-        "06.jpg",
-        "07.jpg",
-        "08.jpg",
-        "09.jpg",
-        "10.jpg",
-        "11.jpg",
-        "12.jpg",
-        "13.jpg",
-        "14.jpg",
-        "15.jpg",
-        "16.jpg",
-        "17.jpg",
-        "18.jpg",
-        "19.jpg",
-        "20.jpg",
-        "21.jpg",
-        "22.jpg",
-        "23.jpg",
-        "24.jpg",
-        "25.jpg",
-        "26.jpg",
-        "27.jpg",
-        "28.jpg",
-        "29.jpg",
-        "30.jpg",
-        "31.jpg",
-        "32.jpg",
-        "33.jpg",
-        "34.jpg",
-        "35.jpg",
-        "36.jpg"
-      ],
-      "photoCount": 36,
-      "ogShareImage": "src/assets/images/proprietes/19533255/og-share.jpg",
-      "publicPath": "/ca/qc/sherbrooke/rock-forest/1223-rue-mansourati/"
-    },
     {
       "id": "25394249",
       "propertyUrl": "https://www.centris.ca/fr/propriete~a-louer/25394249",
