@@ -171,7 +171,7 @@ PAGE_META = {
         "Titres, ajustements, acte : ce que le notaire fait (et ne fait pas) quand vous achetez ou vendez à Sherbrooke.",
     ),
     "article-droits-mutation-sherbrooke.html": (
-        "Droits de mutation à Sherbrooke | taxe de bienvenue | CDF",
+        "Taxe de bienvenue à Sherbrooke : droits de mutation 2026 | CDF",
         "La taxe de bienvenue n'est pas un détail : comment la prévoir à Sherbrooke, Magog ou ailleurs en Estrie.",
     ),
     "article-contre-offre-quebec.html": (
@@ -191,7 +191,7 @@ PAGE_META = {
         "Certaines fondations au Québec ont des problèmes de granulats. En Estrie, inspection et expert, pas un diagnostic en ligne.",
     ),
     "article-schl-premier-acheteur.html": (
-        "SCHL et mise de fonds au Québec | premier acheteur | CDF",
+        "Mise de fonds SCHL : le minimum pour un premier achat | CDF",
         "Moins de 20 % de mise de fonds : l'assurance prêt existe. Le principe pour un premier achat en Estrie, pas vos primes.",
     ),
     "article-magog-ou-sherbrooke.html": (
@@ -286,7 +286,7 @@ REGION_META = {
     "windsor": ("Courtier immobilier à Windsor | Estrie | CDF", "Propriétés à Windsor, Estrie, sur la Saint-François. L'équipe Chiasson de Francesco vous accompagne."),
     "lennoxville": ("Courtier immobilier à Lennoxville (Sherbrooke), CDF", "Acheter ou vendre à Lennoxville (Sherbrooke) : village universitaire, unifamiliales et multiplex. Équipe Chiasson de Francesco."),
     "fleurimont": ("Courtier immobilier à Fleurimont | Sherbrooke | CDF", "Maisons à Fleurimont, Sherbrooke : quartiers familiaux, bungalows et accès hôpital. Courtiers Chiasson de Francesco."),
-    "rock-forest": ("Courtier immobilier Rock Forest, Saint-Élie, Deauville, CDF", "Acheter ou vendre à Rock Forest, Sherbrooke : maisons, terrains plus grands, accès Magog. Équipe Chiasson de Francesco."),
+    "rock-forest": ("Courtier immobilier à Rock Forest | Équipe Chiasson De Francesco", "Courtier immobilier à Rock Forest, Saint-Élie et Deauville : marché du secteur 4 de l'APCIQ et taxe de bienvenue de Sherbrooke. Équipe Chiasson De Francesco."),
     "les-nations": ("Courtier immobilier aux Nations (Sherbrooke), CDF", "Condos, plex et centre-ville aux Nations, Sherbrooke. Acheter ou vendre avec l'équipe Chiasson de Francesco, RE/MAX."),
     "brompton": ("Courtier immobilier à Brompton | Sherbrooke | CDF", "Maisons à Brompton (Sherbrooke), vallée de la Saint-François. Acheter ou vendre avec Chiasson de Francesco."),
     "mont-bellevue": ("Courtier Mont-Bellevue Sherbrooke | CDF", "Unifamiliales et rues résidentielles à Mont-Bellevue, Sherbrooke. Équipe Chiasson de Francesco, RE/MAX D'ABORD."),
@@ -297,6 +297,9 @@ REGION_META = {
     "milan": ("Courtier immobilier à Milan | Estrie | CDF", "Acheter ou vendre à Milan, Estrie (MRC du Granit). L'équipe Chiasson de Francesco y inscrit aussi des propriétés."),
     "saint-isidore-de-clifton": ("Courtier immobilier à Saint-Isidore-de-Clifton | CDF", "Fermettes et rangs à Saint-Isidore-de-Clifton, Estrie. L'équipe Chiasson de Francesco y accompagne achat et vente."),
     "jacques-cartier": ("Courtier immobilier à Jacques-Cartier | CDF", "Courtier immobilier à Jacques-Cartier, RE/MAX D'ABORD. Jacques-Cartier est un secteur de l'arrondissement des Nations, pas un arrondissement à lui seul."),
+    "ascot-corner": ("Courtier immobilier à Ascot Corner | Équipe Chiasson De Francesco", "Courtier immobilier à Ascot Corner : vendre ou acheter une maison, eau et égout à l'adresse, taxe de bienvenue à 3 % au-delà de 500 000 $. RE/MAX D'ABORD."),
+    "east-angus": ("Courtier immobilier à East Angus | Équipe Chiasson De Francesco", "Courtier immobilier à East Angus : prix médian publié par Centris, terrains contaminés, fosses septiques, plex. Vendre ou acheter avec RE/MAX D'ABORD."),
+    "saint-denis-de-brompton": ("Courtier immobilier à Saint-Denis-de-Brompton | Équipe Chiasson", "Courtier immobilier à Saint-Denis-de-Brompton : moratoire sur l'égout (règlement 739), projet d'égout et d'aqueduc, lacs. Quoi vérifier avant d'offrir."),
 }
 
 LISTING_OFFERS = {
@@ -883,6 +886,14 @@ def write_sitemap(listings: list[dict]) -> None:
     for slug in REGION_META:
         urls.append((f"{BASE}/regions/{slug}.html", "0.8" if slug in {"sherbrooke", "magog", "bromont", "orford", "north-hatley", "lennoxville", "fleurimont", "les-nations"} else "0.6"))
     for name in ARTICLES:
+        urls.append((f"{BASE}/{name}", "0.6"))
+    # Product pages published 2026-11-25. Not articles, so a full sitemap rewrite would drop them.
+    for name in (
+        "chalet-a-vendre-estrie.html",
+        "condo-a-vendre-magog.html",
+        "condo-a-vendre-sherbrooke.html",
+        "maison-intergeneration-a-vendre-estrie.html",
+    ):
         urls.append((f"{BASE}/{name}", "0.6"))
     for listing in listings:
         path = f"{BASE}/{listing['country']}/{listing['province']}/{listing['city']}/{listing['sector']}/{listing['street']}/"
