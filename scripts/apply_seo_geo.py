@@ -34,6 +34,14 @@ PAGE_META = {
         "Propriétés à vendre en Estrie | Chiasson De Francesco",
         "Maisons, condos, terrains et immeubles commerciaux inscrits par l'équipe Chiasson de Francesco, courtiers RE/MAX à Sherbrooke.",
     ),
+    "maisons-a-vendre/sherbrooke.html": (
+        "Maison à vendre à Sherbrooke | Équipe Chiasson De Francesco",
+        "Maisons, condos, plex et immeubles commerciaux à vendre à Sherbrooke, inscrits par l'Équipe Chiasson De Francesco, RE/MAX D'ABORD. Voyez les inscriptions.",
+    ),
+    "maisons-a-vendre/estrie.html": (
+        "Maison à vendre en Estrie | Équipe Chiasson De Francesco",
+        "Maisons, condos, plex et terrains à vendre en Estrie : Sherbrooke, Magog, Coaticook, Windsor et plus. Équipe Chiasson De Francesco, RE/MAX D'ABORD.",
+    ),
     "blog.html": (
         "Blogue immobilier Estrie | Chiasson De Francesco",
         "Conseils d'achat et de vente en Estrie : courtier vs vente libre, offre d'achat, condos, bords de lac. Blogue Chiasson de Francesco.",
@@ -895,6 +903,12 @@ def write_sitemap(listings: list[dict]) -> None:
         "maison-intergeneration-a-vendre-estrie.html",
     ):
         urls.append((f"{BASE}/{name}", "0.6"))
+    # Listing hubs. A full sitemap rewrite must keep these canonical URLs.
+    for name in (
+        "maisons-a-vendre/estrie.html",
+        "maisons-a-vendre/sherbrooke.html",
+    ):
+        urls.append((f"{BASE}/{name}", "0.9"))
     for listing in listings:
         path = f"{BASE}/{listing['country']}/{listing['province']}/{listing['city']}/{listing['sector']}/{listing['street']}/"
         urls.append((path, "0.8"))
@@ -930,6 +944,14 @@ def write_vercel_redirects(listings: list[dict]) -> None:
     ]
     for source in sold_legacy:
         redirects.append({"source": source, "destination": "/proprietes.html", "permanent": True})
+    # GitHub Pages serves the matching HTML stubs. These 301s apply on Vercel.
+    for source, destination in (
+        ("/maison-a-vendre-sherbrooke.html", "/maisons-a-vendre/sherbrooke.html"),
+        ("/maison-a-vendre-estrie.html", "/maisons-a-vendre/estrie.html"),
+        ("/maisons-a-vendre", "/maisons-a-vendre/estrie.html"),
+        ("/maisons-a-vendre/", "/maisons-a-vendre/estrie.html"),
+    ):
+        redirects.append({"source": source, "destination": destination, "permanent": True})
     data["redirects"] = redirects
     vercel_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print("wrote vercel.json redirects")

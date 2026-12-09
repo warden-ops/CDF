@@ -140,6 +140,26 @@
       "source": "/prop-505-chemin-de-la-yard-milan-26831137.html",
       "destination": "/proprietes.html",
       "permanent": true
+    },
+    {
+      "source": "/maison-a-vendre-sherbrooke.html",
+      "destination": "/maisons-a-vendre/sherbrooke.html",
+      "permanent": true
+    },
+    {
+      "source": "/maison-a-vendre-estrie.html",
+      "destination": "/maisons-a-vendre/estrie.html",
+      "permanent": true
+    },
+    {
+      "source": "/maisons-a-vendre",
+      "destination": "/maisons-a-vendre/estrie.html",
+      "permanent": true
+    },
+    {
+      "source": "/maisons-a-vendre/",
+      "destination": "/maisons-a-vendre/estrie.html",
+      "permanent": true
     }
   ]
 }

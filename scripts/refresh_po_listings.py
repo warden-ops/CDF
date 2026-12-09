@@ -4,8 +4,12 @@
 Uses data/properties.json (SEO paths) + RE/MAX inscription details to:
 - generate missing SEO detail pages + legacy redirect stubs
 - rebuild proprietes.html cards
+- fill the homepage featured cards and the maisons-a-vendre grids
 - update King O 304 rental price on its existing page
 - regenerate sitemap.xml + vercel redirects
+
+Pass --local-pages to rebuild index.html and maisons-a-vendre/*.html
+from the cards already in proprietes.html, without calling RE/MAX.
 
 Discovery covers every team broker in scripts/team_brokers.py, not only
 Pierre-Olivier's BrokerId. Listings that Centris shows for the team but that
@@ -1161,6 +1165,329 @@ def card_html(listing: dict, detail: dict) -> str:
 """
 
 
+# Cities outside Estrie that must never appear on the Estrie or Sherbrooke
+# grids, even if a region page is added later.
+OUTSIDE_ESTRIE = {"montreal", "quebec", "saint-alexis-des-monts"}
+SHERBROOKE_SLUGS = {
+    "sherbrooke",
+    "fleurimont",
+    "lennoxville",
+    "rock-forest",
+    "mont-bellevue",
+    "brompton",
+    "jacques-cartier",
+    "les-nations",
+    "deauville",
+    "saint-elie",
+    "vieux-nord",
+}
+CATEGORY_RANK = {"Résidentiel": 0, "Multi-Plex": 1, "Commercial": 2, "Terrain": 3}
+CATEGORY_HEADING = {
+    "Résidentiel": "Maisons et condos",
+    "Multi-Plex": "Plex et immeubles à revenus",
+    "Commercial": "Commercial",
+    "Terrain": "Terrains",
+}
+FEATURED_LIMIT = 6
+CARD_OPEN = (
+    '<div class="bg-white rounded-2xl shadow-sm border border-gray-200 '
+    'overflow-hidden hover:shadow-xl'
+)
+
+
+def is_estrie_city(slug: str) -> bool:
+    if slug in OUTSIDE_ESTRIE:
+        return False
+    if (ROOT / "regions" / f"{slug}.html").exists():
+        return True
+    return False
+
+
+def is_sherbrooke_city(slug: str) -> bool:
+    return slug in SHERBROOKE_SLUGS
+
+
+def city_heading(slug: str) -> str:
+    if slug in CITY_DISPLAY:
+        return CITY_DISPLAY[slug]
+    if is_sherbrooke_city(slug):
+        return "Sherbrooke"
+    small = {"de", "des", "du", "la", "le", "les", "et", "d"}
+    words = []
+    for word in slug.split("-"):
+        words.append(word if word in small and words else word.capitalize())
+    return " ".join(words)
+
+
+def fold_name(value: str) -> str:
+    folded = unicodedata.normalize("NFD", value)
+    return "".join(ch for ch in folded if unicodedata.category(ch) != "Mn").lower()
+
+
+def parse_grid_cards(html: str) -> list[str]:
+    cards: list[str] = []
+    start = 0
+    while True:
+        index = html.find(CARD_OPEN, start)
+        if index < 0:
+            break
+        depth = 0
+        cursor = index
+        end = None
+        while cursor < len(html):
+            if html.startswith("<div", cursor):
+                depth += 1
+                cursor = html.find(">", cursor)
+                if cursor < 0:
+                    break
+                cursor += 1
+                continue
+            if html.startswith("</div>", cursor):
+                depth -= 1
+                cursor += 6
+                if depth == 0:
+                    end = cursor
+                    break
+                continue
+            cursor += 1
+        if end is None:
+            break
+        cards.append(html[index:end])
+        start = end
+    return cards
+
+
+def _field(card: str, pattern: str, label: str) -> str:
+    match = re.search(pattern, card, re.S)
+    if not match:
+        raise SystemExit(f"listing card is missing {label}")
+    return match.group(1).strip()
+
+
+def card_fields(card: str) -> dict:
+    return {
+        "href": _field(card, r'<a href="([^"]+)"', "href"),
+        "badge": _field(card, r'tracking-wider shadow-sm">([^<]+)</div>', "badge"),
+        "img_src": _field(card, r'<img src="([^"]+)"', "image"),
+        "img_alt": _field(card, r'<img src="[^"]+" alt="([^"]*)"', "image alt"),
+        "price_html": _field(card, r'text-brand-red font-bold text-lg">(.*?)</p>', "price"),
+        "kind": _field(card, r'text-sm font-medium text-brand-navy mt-1">([^<]*)</p>', "kind"),
+        "street": _field(card, r'font-heading font-bold text-brand-navy">([^<]*)</p>', "street"),
+        "subtitle": _field(card, r'text-gray-500 text-sm">([^<]*)</p>', "subtitle"),
+    }
+
+
+def price_value(price_html: str) -> int:
+    text = re.sub(r"<[^>]+>", "", price_html)
+    digits = re.sub(r"[^\d]", "", text.split("+")[0])
+    return int(digits) if digits else 0
+
+
+def home_card_html(fields: dict) -> str:
+    alt = fields["img_alt"].replace('"', "")
+    return f"""<article class="card">
+<figure>
+<img alt="{alt}" loading="lazy" src="{fields["img_src"]}">
+<span class="tag">{fields["badge"]}</span>
+</figure>
+<div class="b">
+<p class="price">{fields["price_html"]}</p>
+<h3>{fields["kind"]}</h3>
+<p>{fields["street"]}</p>
+<p class="city">{fields["subtitle"]}</p>
+<a class="fiche" href="{fields["href"]}">Voir la fiche</a>
+</div>
+</article>"""
+
+
+def count_line(total: int) -> str:
+    if total == 0:
+        message = (
+            "Aucune propriété de notre équipe n'est affichée en ce moment. "
+            "Dites-nous ce que vous cherchez : on fait la recherche avec vous."
+        )
+    elif total == 1:
+        message = "1 propriété à vendre en ce moment"
+    else:
+        message = f"{total} propriétés à vendre en ce moment"
+    return f'<p class="text-gray-700 font-medium mb-6">{message}</p>'
+
+
+def card_section(title: str, cards: list[str]) -> str:
+    body = "\n".join(cards)
+    safe_title = html_escape(title)
+    return f"""<section class="mb-10">
+  <h3 class="font-heading text-2xl font-bold text-brand-navy mb-4">{safe_title}</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+{body}
+  </div>
+</section>"""
+
+
+def replace_marked(path: Path, start: str, end: str, inner: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pattern.search(text):
+        raise SystemExit(f"markers {start} missing in {path.relative_to(ROOT)}")
+    block = start + "\n" + inner.strip() + "\n" + end
+    text = pattern.sub(lambda _match: block, text, count=1)
+    path.write_text(text, encoding="utf-8")
+    print(f"updated {path.relative_to(ROOT)}")
+
+
+def annotate_cards(pairs: list[tuple[dict, str]]) -> list[dict]:
+    items = []
+    for listing, card in pairs:
+        fields = card_fields(card)
+        badge = fields["badge"]
+        if badge == "Location":
+            continue
+        items.append(
+            {
+                "listing": listing,
+                "card": card.strip(),
+                "fields": fields,
+                "badge": badge,
+                "price": price_value(fields["price_html"]),
+                "city": listing.get("city") or "",
+            }
+        )
+    return items
+
+
+def estrie_sales(items: list[dict]) -> list[dict]:
+    return [item for item in items if is_estrie_city(item["city"])]
+
+
+def sherbrooke_sales(items: list[dict]) -> list[dict]:
+    return [item for item in items if is_sherbrooke_city(item["city"])]
+
+
+def featured_sales(items: list[dict]) -> list[dict]:
+    pool = estrie_sales(items)
+    pool.sort(
+        key=lambda item: (
+            0 if is_sherbrooke_city(item["city"]) else 1,
+            CATEGORY_RANK.get(item["badge"], 9),
+            item["price"],
+            item["fields"]["street"],
+        )
+    )
+    return pool[:FEATURED_LIMIT]
+
+
+def render_featured(items: list[dict]) -> str:
+    chosen = featured_sales(items)
+    if not chosen:
+        return ""
+    cards = "\n".join(home_card_html(item["fields"]) for item in chosen)
+    return f'<div class="cards">\n{cards}\n</div>'
+
+
+def render_sherbrooke_grid(items: list[dict]) -> str:
+    chosen = sherbrooke_sales(items)
+    parts = [count_line(len(chosen))]
+    grouped: dict[str, list[dict]] = {}
+    for item in chosen:
+        grouped.setdefault(item["badge"], []).append(item)
+    for badge in sorted(grouped, key=lambda name: (CATEGORY_RANK.get(name, 9), name)):
+        group = sorted(grouped[badge], key=lambda item: (item["price"], item["fields"]["street"]))
+        parts.append(
+            card_section(
+                CATEGORY_HEADING.get(badge, badge),
+                [item["card"] for item in group],
+            )
+        )
+    return "\n".join(parts)
+
+
+def render_estrie_grid(items: list[dict]) -> str:
+    chosen = estrie_sales(items)
+    parts = [count_line(len(chosen))]
+    grouped: dict[str, list[dict]] = {}
+    for item in chosen:
+        # Borough slugs (Lennoxville, Fleurimont, …) stay under Sherbrooke.
+        key = "sherbrooke" if is_sherbrooke_city(item["city"]) else item["city"]
+        grouped.setdefault(key, []).append(item)
+
+    def sort_city(slug: str) -> tuple:
+        label = city_heading(slug)
+        return (0 if slug == "sherbrooke" else 1, fold_name(label), slug)
+
+    for slug in sorted(grouped, key=sort_city):
+        group = sorted(
+            grouped[slug],
+            key=lambda item: (
+                CATEGORY_RANK.get(item["badge"], 9),
+                item["price"],
+                item["fields"]["street"],
+            ),
+        )
+        parts.append(card_section(city_heading(slug), [item["card"] for item in group]))
+    return "\n".join(parts)
+
+
+def guard_excluded(estrie_html: str, sherbrooke_html: str, featured_html: str) -> None:
+    banned = ("saint-alexis", "st-urbain", "montréal", "montreal")
+    for label, html in (
+        ("estrie", estrie_html),
+        ("sherbrooke", sherbrooke_html),
+        ("featured", featured_html),
+    ):
+        folded = fold_name(html)
+        for token in banned:
+            if fold_name(token) in folded:
+                raise SystemExit(f"{label} grid contains an excluded listing ({token})")
+    for token in ("coaticook", "magog", "cookshire", "windsor"):
+        if token in fold_name(sherbrooke_html):
+            raise SystemExit(f"sherbrooke grid contains a non-Sherbrooke listing ({token})")
+
+
+def rebuild_listing_surfaces(pairs: list[tuple[dict, str]]) -> None:
+    items = annotate_cards(pairs)
+    featured = render_featured(items)
+    sherbrooke = render_sherbrooke_grid(items)
+    estrie = render_estrie_grid(items)
+    guard_excluded(estrie, sherbrooke, featured)
+    replace_marked(ROOT / "index.html", "<!-- FEATURED:START -->", "<!-- FEATURED:END -->", featured)
+    replace_marked(
+        ROOT / "maisons-a-vendre" / "sherbrooke.html",
+        "<!-- LISTINGS:START -->",
+        "<!-- LISTINGS:END -->",
+        sherbrooke,
+    )
+    replace_marked(
+        ROOT / "maisons-a-vendre" / "estrie.html",
+        "<!-- LISTINGS:START -->",
+        "<!-- LISTINGS:END -->",
+        estrie,
+    )
+    print(
+        "listing surfaces: "
+        f"{len(featured_sales(items))} featured, "
+        f"{len(sherbrooke_sales(items))} sherbrooke, "
+        f"{len(estrie_sales(items))} estrie "
+        f"({len(items)} sales, rentals excluded)"
+    )
+
+
+def load_rendered_cards_from_proprietes() -> list[tuple[dict, str]]:
+    registry = json.loads((ROOT / "data" / "properties.json").read_text(encoding="utf-8"))
+    by_path = {public_path(listing): listing for listing in registry["listings"]}
+    text = (ROOT / "proprietes.html").read_text(encoding="utf-8")
+    pairs: list[tuple[dict, str]] = []
+    for card in parse_grid_cards(text):
+        href = card_fields(card)["href"]
+        listing = by_path.get(href)
+        if not listing:
+            print(f"skip card with no registry match: {href}")
+            continue
+        pairs.append((listing, card))
+    if not pairs:
+        raise SystemExit("no listing cards found in proprietes.html")
+    return pairs
+
+
 def rebuild_proprietes(cards: str) -> None:
     path = ROOT / "proprietes.html"
     text = path.read_text(encoding="utf-8")
@@ -1205,6 +1532,10 @@ def main() -> int:
         print(f"done: {len(changed)} listing pages")
         return 0
 
+    if "--local-pages" in sys.argv:
+        rebuild_listing_surfaces(load_rendered_cards_from_proprietes())
+        return 0
+
     registry = json.loads((ROOT / "data" / "properties.json").read_text(encoding="utf-8"))
     session = requests.Session()
     session.headers.update(
@@ -1245,8 +1576,9 @@ def main() -> int:
             print(f"wrote {dest.relative_to(ROOT)}")
         ensure_legacy_redirect(listing)
 
-    cards = "\n".join(card_html(l, details[l["uls"]]) for l in listings)
-    rebuild_proprietes(cards)
+    rendered = [(listing, card_html(listing, details[listing["uls"]])) for listing in listings]
+    rebuild_proprietes("\n".join(html for _listing, html in rendered))
+    rebuild_listing_surfaces(rendered)
     update_king304_price()
 
     sys.path.insert(0, str(ROOT / "scripts"))
