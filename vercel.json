@@ -82,6 +82,11 @@
       "permanent": true
     },
     {
+      "source": "/prop-441-chemin-north-austin-9012008.html",
+      "destination": "/ca/qc/austin/centre/441-chemin-north/",
+      "permanent": true
+    },
+    {
       "source": "/prop-16-rue-lisee-cookshire-eaton-16447016.html",
       "destination": "/proprietes.html",
       "permanent": true
@@ -127,21 +132,6 @@
       "permanent": true
     },
     {
-      "source": "/ca/qc/milan/centre/505-chemin-de-la-yard",
-      "destination": "/proprietes.html",
-      "permanent": true
-    },
-    {
-      "source": "/ca/qc/milan/centre/505-chemin-de-la-yard/",
-      "destination": "/proprietes.html",
-      "permanent": true
-    },
-    {
-      "source": "/prop-505-chemin-de-la-yard-milan-26831137.html",
-      "destination": "/proprietes.html",
-      "permanent": true
-    },
-    {
       "source": "/maison-a-vendre-sherbrooke.html",
       "destination": "/maisons-a-vendre/sherbrooke.html",
       "permanent": true
@@ -159,6 +149,21 @@
     {
       "source": "/maisons-a-vendre/",
       "destination": "/maisons-a-vendre/estrie.html",
+      "permanent": true
+    },
+    {
+      "source": "/ca/qc/milan/centre/505-chemin-de-la-yard",
+      "destination": "/proprietes.html",
+      "permanent": true
+    },
+    {
+      "source": "/ca/qc/milan/centre/505-chemin-de-la-yard/",
+      "destination": "/proprietes.html",
+      "permanent": true
+    },
+    {
+      "source": "/prop-505-chemin-de-la-yard-milan-26831137.html",
+      "destination": "/proprietes.html",
       "permanent": true
     }
   ]

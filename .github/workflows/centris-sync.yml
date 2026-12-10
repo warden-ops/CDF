@@ -59,9 +59,12 @@ jobs:
           [ -n "$CENTRIS_SEARCH_URL" ] || unset CENTRIS_SEARCH_URL
           [ -n "$CENTRIS_BROKER_FEED_URL" ] || unset CENTRIS_BROKER_FEED_URL
 
-          # Discover every team broker (scripts/team_brokers.py). Do not pass a
-          # single BrokerId: that used to keep only Pierre-Olivier (24115) and
-          # the prune step deleted the other courtiers' mandates.
+          # Discover every team broker (scripts/team_brokers.py): Pierre-Olivier
+          # Chiasson (24115), Marco De Francesco (21772) and Jade Sirois (26057).
+          # Do not pass a single BrokerId: that used to keep only Pierre-Olivier
+          # and the prune step deleted the other courtiers' mandates. Co-listed
+          # inscriptions are stored once, by Centris number. Mandates that Centris
+          # shows but the RE/MAX API omits stay via data/centris_pinned.json.
           python scripts/centris_sync.py \
             --sync-remax \
             --max-listings "${{ github.event.inputs.max_listings || '30' }}" \

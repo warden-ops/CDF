@@ -1,5 +1,5 @@
 {
-  "readme": "Inscriptions Centris de l'équipe absentes de l'API publique RE/MAX Québec. Vérifié le 2026-10-29 : GET https://api.remax-quebec.com/api/inscriptions/{uls} répond 404, et inscriptions/search?BrokerId= pour Pierre-Olivier Chiasson (24115), Marco De Francesco (21772), Jade Sirois (26057) ne les contient pas. Le sync quotidien les conserve tant que la fiche Centris expose un prix et une description. Si la fiche Centris disparaît, elles suivent le même retrait qu'une inscription vendue. Si l'API RE/MAX se met à les renvoyer, le flux normal (fiche RE/MAX) prend le relais.",
+  "readme": "Inscriptions Centris de l'équipe absentes de l'API publique RE/MAX Québec. Le sync quotidien les conserve tant que la fiche Centris expose un prix et une description. Si la fiche Centris disparaît, elles suivent le même retrait qu'une inscription vendue. Si l'API RE/MAX se met à les renvoyer, le flux normal (fiche RE/MAX) prend le relais. Vérifié le 2026-12-10 : 9012008 (441, chemin North, Austin) est sur la fiche Centris et sur le profil de Jade Sirois (141323), co-inscrit avec Pierre-Olivier et Marco, mais GET /api/inscriptions/9012008 répond 404 et BrokerId 24115, 21772 et 26057 ne le renvoient pas.",
   "listings": [
     {
       "uls": "15613071",
@@ -8,6 +8,10 @@
     {
       "uls": "23324094",
       "centrisUrl": "https://www.centris.ca/fr/condo~a-vendre~montreal-lasalle/23324094"
+    },
+    {
+      "uls": "9012008",
+      "centrisUrl": "https://www.centris.ca/fr/maison~a-vendre~austin/9012008"
     }
   ]
 }

@@ -168,6 +168,18 @@
       "shareTitle": "Fonds de commerce à vendre à Sherbrooke : 182, Rue Wellington N.",
       "legacyFile": "prop-182-rue-wellington-n-10043722.html",
       "fallbackImage": "182wells.jpg"
+    },
+    {
+      "uls": "9012008",
+      "country": "ca",
+      "province": "qc",
+      "city": "austin",
+      "sector": "centre",
+      "street": "441-chemin-north",
+      "title": "441 Chemin North, Austin",
+      "shareTitle": "Maison à un étage et demi à vendre à Austin : 441 Chemin North",
+      "legacyFile": "prop-441-chemin-north-austin-9012008.html",
+      "fallbackImage": "9012008.jpg"
     }
   ]
 }

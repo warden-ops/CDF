@@ -141,12 +141,14 @@ def _brokers(html: str) -> list[dict]:
         seen.add(member)
         job_match = re.search(r'itemprop="jobTitle">([^<]*)', head)
         known = TEAM_BY_MEMBER.get(member) or {}
-        job = _plain(job_match.group(1)) if job_match else ""
+        page_job = _plain(job_match.group(1)) if job_match else ""
+        # Team titles win over the masculine Centris label. Jade's published
+        # title is « Courtière immobilière résidentielle ».
         brokers.append(
             {
                 "member": member,
-                "name": _plain(name_match.group(1)),
-                "job": job or known.get("job") or "",
+                "name": known.get("name") or _plain(name_match.group(1)),
+                "job": known.get("job") or page_job,
                 "phone": known.get("phone") or "",
                 "profile": known.get("profile") or "",
             }
@@ -189,8 +191,15 @@ def _kind_and_type(page_title: str, caracs: dict[str, str]) -> tuple[str, str]:
         return "Condo", "Copropriété"
     tokens = [token.strip() for token in style.split(",") if token.strip()]
     lowered = [token.lower() for token in tokens]
+    etage = next(
+        (token for token in tokens if "étage" in token.lower() or "etage" in token.lower()),
+        "",
+    )
     if any("plain-pied" in token or "plain pied" in token for token in lowered):
         kind = "Maison de plain-pied"
+    elif etage:
+        lowered_style = etage[:1].lower() + etage[1:]
+        kind = lowered_style if lowered_style.lower().startswith("maison") else f"Maison {lowered_style}"
     elif "maison" in title:
         kind = "Maison"
     else:
