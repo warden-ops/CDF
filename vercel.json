@@ -12,6 +12,11 @@
   ],
   "redirects": [
     {
+      "source": "/prop-441-chemin-north-austin-9012008.html",
+      "destination": "/ca/qc/austin/centre/441-chemin-north/",
+      "permanent": true
+    },
+    {
       "source": "/prop-71-rue-de-l-eglise-app-1-windsor-25394249.html",
       "destination": "/ca/qc/windsor/centre/71-rue-de-l-eglise-app-1/",
       "permanent": true
@@ -79,11 +84,6 @@
     {
       "source": "/prop-182-rue-wellington-n-10043722.html",
       "destination": "/ca/qc/sherbrooke/mont-bellevue/182-rue-wellington-n/",
-      "permanent": true
-    },
-    {
-      "source": "/prop-441-chemin-north-austin-9012008.html",
-      "destination": "/ca/qc/austin/centre/441-chemin-north/",
       "permanent": true
     },
     {
