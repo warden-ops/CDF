@@ -277,16 +277,16 @@ REGION_META = {
     "cookshire-eaton": ("Courtier à Cookshire-Eaton | terrains et maisons | CDF", "Propriétés et terrains à Cookshire-Eaton et Sawyerville. Courtiers Chiasson de Francesco pour un achat ou une vente en Estrie."),
     "danville": ("Courtier immobilier à Danville | CDF", "Acheter ou vendre à Danville, Estrie. Accompagnement par l'équipe Chiasson de Francesco, RE/MAX D'ABORD."),
     "eastman": ("Courtier immobilier à Eastman | près d'Orford | CDF", "Maisons et chalets à Eastman, près d'Orford et Magog. L'équipe Chiasson de Francesco vous accompagne en Estrie."),
-    "lac-aylmer": ("Propriétés au lac Aylmer | courtier Estrie | CDF", "Acheter ou vendre en bord du lac Aylmer (Stratford, Weedon). Courtiers Chiasson de Francesco à Sherbrooke."),
+    "lac-aylmer": ("Courtier immobilier au lac Aylmer | Équipe Chiasson De Francesco", "Courtier immobilier au lac Aylmer : chalets et bord de lac à Stratford et à Weedon, distincts du Memphrémagog. Équipe Chiasson De Francesco."),
     "lac-brome": ("Courtier à Lac-Brome et Knowlton | CDF", "Maisons et bord de lac à Lac-Brome (Knowlton). L'équipe Chiasson de Francesco vous accompagne."),
-    "lac-massawippi": ("Propriétés au lac Massawippi | North Hatley | CDF", "Acheter ou vendre autour du lac Massawippi et North Hatley. Équipe Chiasson de Francesco, courtiers RE/MAX."),
+    "lac-massawippi": ("Courtier immobilier au lac Massawippi | Chiasson De Francesco", "Courtier immobilier au lac Massawippi : North Hatley, Ayer's Cliff, rives et villages autour du lac. Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
     "lac-megantic": ("Courtier immobilier au lac Mégantic | CDF", "Acheter ou vendre une propriété à Lac-Mégantic et au lac. Équipe Chiasson de Francesco, Estrie."),
-    "lac-memphremagog": ("Propriétés au lac Memphrémagog | Magog, Orford | CDF", "Bord de lac à Magog, Orford et Newport. L'équipe Chiasson de Francesco vous accompagne sur le Memphrémagog."),
+    "lac-memphremagog": ("Courtier immobilier au lac Memphrémagog | Chiasson De Francesco", "Courtier immobilier au lac Memphrémagog : Magog, Georgeville et les rives d'Orford, en Estrie. Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
     "magog": ("Courtier immobilier à Magog, maisons et bord de lac, CDF", "Acheter ou vendre à Magog, porte d'entrée du lac Memphrémagog. Maisons, condos et chalets avec Chiasson de Francesco."),
     "north-hatley": ("Courtier immobilier à North Hatley | CDF", "Acheter ou vendre à North Hatley et au lac Massawippi. L'équipe Chiasson de Francesco, courtiers RE/MAX en Estrie."),
     "orford": ("Courtier immobilier à Orford, maisons et chalets, CDF", "Maisons et chalets à Orford, au pied du mont et du parc national. Équipe Chiasson de Francesco en Estrie."),
     "richmond": ("Courtier immobilier à Richmond | rivière Saint-François | CDF", "Acheter ou vendre à Richmond, sur la rivière Saint-François. Courtiers Chiasson de Francesco, RE/MAX."),
-    "sherbrooke": ("Quartiers de Sherbrooke : le marché immobilier local", "Les quartiers de Sherbrooke : Fleurimont, les Nations, Lennoxville et l'ouest. Ventes, inscriptions et marché local de la ville. Équipe Chiasson De Francesco."),
+    "sherbrooke": ("Courtier immobilier à Sherbrooke | Équipe Chiasson De Francesco", "Courtier immobilier à Sherbrooke : Fleurimont, les Nations, Lennoxville et l'ouest de la ville. Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
     "stanstead": ("Courtier immobilier à Stanstead | frontière | CDF", "Propriétés à Stanstead, près du lac Memphrémagog et de la frontière. Équipe Chiasson de Francesco."),
     "sutton": ("Courtier immobilier à Sutton | montagne | CDF", "Acheter ou vendre à Sutton, village de montagne en Estrie. Ski, arts et maisons : équipe Chiasson de Francesco."),
     "val-des-sources": ("Courtier à Val-des-Sources | CDF", "Maisons à Val-des-Sources (Asbestos). Courtiers Chiasson de Francesco pour un achat ou une vente en Estrie."),
@@ -308,6 +308,13 @@ REGION_META = {
     "ascot-corner": ("Courtier immobilier à Ascot Corner | Équipe Chiasson De Francesco", "Courtier immobilier à Ascot Corner : vendre ou acheter une maison, eau et égout à l'adresse, taxe de bienvenue à 3 % au-delà de 500 000 $. RE/MAX D'ABORD."),
     "east-angus": ("Courtier immobilier à East Angus | Équipe Chiasson De Francesco", "Courtier immobilier à East Angus : prix médian publié par Centris, terrains contaminés, fosses septiques, plex. Vendre ou acheter avec RE/MAX D'ABORD."),
     "saint-denis-de-brompton": ("Courtier immobilier à Saint-Denis-de-Brompton | Équipe Chiasson", "Courtier immobilier à Saint-Denis-de-Brompton : moratoire sur l'égout (règlement 739), projet d'égout et d'aqueduc, lacs. Quoi vérifier avant d'offrir."),
+    "brompton-rock-forest-saint-elie-deauville": ("Courtier immobilier à l'ouest de Sherbrooke | CDF", "Courtier immobilier dans l'arrondissement Brompton–Rock Forest–Saint-Élie–Deauville, à l'ouest de Sherbrooke. L'Équipe Chiasson De Francesco."),
+    "deauville": ("Courtier immobilier à Deauville (Sherbrooke) | CDF", "Courtier immobilier à Deauville, secteur de Sherbrooke au bord du lac Magog. Achat et vente avec l'Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
+    "saint-elie": ("Courtier immobilier à Saint-Élie (Sherbrooke) | CDF", "Courtier immobilier à Saint-Élie, secteur de Sherbrooke, en Estrie. Achat et vente de maisons avec l'Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
+    "sainte-catherine-de-hatley": ("Courtier immobilier à Sainte-Catherine-de-Hatley | CDF", "Courtier immobilier à Sainte-Catherine-de-Hatley, dans la MRC de Memphrémagog, entre le lac Massawippi et le lac Magog. Équipe Chiasson De Francesco."),
+    "stoke": ("Courtier immobilier à Stoke | Équipe Chiasson De Francesco", "Courtier immobilier à Stoke, municipalité du Val-Saint-François voisine de Sherbrooke. Achat et vente avec l'Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
+    "valcourt": ("Courtier immobilier à Valcourt | CDF", "Courtier immobilier à Valcourt, ville de la MRC du Val-Saint-François, en Estrie. Achat et vente avec l'Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
+    "vieux-nord": ("Courtier immobilier dans le Vieux-Nord de Sherbrooke | CDF", "Courtier immobilier dans le Vieux-Nord, quartier patrimonial de Sherbrooke. Maisons et plex avec l'Équipe Chiasson De Francesco, RE/MAX D'ABORD."),
 }
 
 LISTING_OFFERS = {
@@ -508,8 +515,23 @@ def ensure_consent_pixel(text: str) -> str:
     return text
 
 
+DESC_TAG_RE = re.compile(
+    r"""<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>""",
+    re.I,
+)
+
+
+def _meta_attr(tag: str, attr: str) -> str:
+    match = re.search(rf'\b{attr}\s*=\s*"([^"]*)"', tag, flags=re.I)
+    if match:
+        return match.group(1)
+    match = re.search(rf"\b{attr}\s*=\s*'([^']*)'", tag, flags=re.I)
+    return match.group(1) if match else ""
+
+
 def descriptions(text: str) -> list[str]:
-    return re.findall(r'<meta\s+name="description"\s+content="([^"]*)"', text, flags=re.I)
+    """Read description meta tags whether `name` or `content` comes first."""
+    return [_meta_attr(tag, "content") for tag in DESC_TAG_RE.findall(text)]
 
 
 def pick_description(existing: list[str], fallback: str) -> str:
@@ -531,7 +553,7 @@ def set_or_insert_meta(text: str, title: str | None, desc: str | None, canonical
     found = descriptions(text)
     chosen = desc or pick_description(found, title or "Chiasson De Francesco")
     # remove all description tags then insert one after viewport or title
-    text = re.sub(r'\s*<meta\s+name="description"\s+content="[^"]*"\s*/?>', "", text, flags=re.I)
+    text = DESC_TAG_RE.sub("", text)
     desc_tag = f'\n  <meta name="description" content="{chosen}">'
     if re.search(r'<meta name="viewport"[^>]*>', text, flags=re.I):
         text = re.sub(r'(<meta name="viewport"[^>]*>)', r"\1" + desc_tag, text, count=1, flags=re.I)
@@ -784,6 +806,69 @@ def fix_root_asset_paths(path: Path, text: str) -> str:
     return text
 
 
+def region_webpage_graph(url: str, name: str, description: str, sector: str) -> dict:
+    """WebPage + BreadcrumbList for a sector page. No isPartOf."""
+    page = {
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "url": url,
+        "name": name,
+        "inLanguage": "fr-CA",
+        "about": {"@id": f"{BASE}/#organization"},
+    }
+    if description:
+        page["description"] = description
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            page,
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Accueil", "item": f"{BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Régions desservies", "item": f"{BASE}/regions-desservies.html"},
+                    {"@type": "ListItem", "position": 3, "name": sector, "item": url},
+                ],
+            },
+        ],
+    }
+
+
+def ensure_region_indexing_tags(text: str, url: str) -> str:
+    """Fill a missing canonical or Open Graph tag. Leave tags that are already present."""
+    canonical_re = re.compile(r"<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>", re.I)
+    match = canonical_re.search(text)
+    if not match:
+        text = re.sub(r"</head>", f'  <link rel="canonical" href="{url}">\n</head>', text, count=1, flags=re.I)
+    else:
+        href = _meta_attr(match.group(0), "href")
+        if href != url:
+            new_tag = re.sub(r'\bhref\s*=\s*(["\'])[^"\']*\1', f'href="{url}"', match.group(0), count=1)
+            text = text[: match.start()] + new_tag + text[match.end() :]
+
+    def has_key(key: str) -> bool:
+        return re.search(rf'(?:name|property)\s*=\s*["\']{re.escape(key)}["\']', text, flags=re.I) is not None
+
+    title_match = re.search(r"<title>([^<]+)</title>", text, flags=re.I)
+    title = title_match.group(1).strip() if title_match else ""
+    found = descriptions(text)
+    description = found[0] if found else ""
+    tags: list[str] = []
+    if title and not has_key("og:title"):
+        tags.append(f'<meta property="og:title" content="{title}">')
+    if description and not has_key("og:description"):
+        tags.append(f'<meta property="og:description" content="{description}">')
+    if not has_key("og:url"):
+        tags.append(f'<meta property="og:url" content="{url}">')
+    if not has_key("og:type"):
+        tags.append('<meta property="og:type" content="website">')
+    if not has_key("og:locale"):
+        tags.append('<meta property="og:locale" content="fr_CA">')
+    if tags:
+        text = re.sub(r"</head>", "  " + "\n  ".join(tags) + "\n</head>", text, count=1, flags=re.I)
+    return text
+
+
 def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
     rel = rel_posix(path)
     if rel.startswith("prop-") or rel in SOLD_PATHS:
@@ -803,8 +888,16 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
         title, desc = PAGE_META[rel]
     elif rel.startswith("regions/") and rel.endswith(".html"):
         slug = Path(rel).stem
-        if slug in REGION_META:
-            title, desc = REGION_META[slug]
+        # Keep a title or description already published on the page.
+        # REGION_META only fills a missing tag, so a later run cannot drop it.
+        has_title = re.search(r"<title>[^<]+</title>", text, flags=re.I)
+        has_desc = bool(descriptions(text))
+        if slug in REGION_META and (not has_title or not has_desc):
+            fb_title, fb_desc = REGION_META[slug]
+            if not has_title:
+                title = fb_title
+            if not has_desc:
+                desc = fb_desc
 
     if rel == "marco.html":
         og_image = BROKERS["marco.html"]["image"]
@@ -816,8 +909,8 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
     if rel != "index.html":
         text = set_or_insert_meta(text, title, desc, page_url(path), og_image)
 
-    # JSON-LD (skip homepage and rewritten region FAQ pages)
-    keep_ld = rel == "index.html" or "FAQPage" in text
+    # JSON-LD (skip homepage, region pages, and rewritten FAQ pages)
+    keep_ld = rel == "index.html" or "FAQPage" in text or rel.startswith("regions/")
     if not keep_ld:
         text = strip_json_ld(text)
         chosen_desc = desc or pick_description(descriptions(text), title or "")
@@ -863,6 +956,20 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
         if "cdfTrackLead" not in text:
             text = text.replace("</body>", '<script>window.cdfTrackLead && window.cdfTrackLead("ghl_form");</script>\n</body>', 1)
 
+    if rel.startswith("regions/") and rel.endswith(".html"):
+        text = ensure_region_indexing_tags(text, page_url(path))
+        if "application/ld+json" not in text.lower():
+            h1_match = re.search(r"<h1[^>]*>([\s\S]*?)</h1>", text, flags=re.I)
+            sector = re.sub(r"<[^>]+>", " ", h1_match.group(1)) if h1_match else Path(rel).stem
+            sector = re.sub(r"\s+", " ", sector).strip() or Path(rel).stem
+            title_match = re.search(r"<title>([^<]+)</title>", text, flags=re.I)
+            page_name = title_match.group(1).strip() if title_match else sector
+            found_desc = descriptions(text)
+            text = inject_json_ld(
+                text,
+                region_webpage_graph(page_url(path), page_name, found_desc[0] if found_desc else "", sector),
+            )
+
     og_type = "article" if rel.startswith("article-") or rel in {"chalet-estrie.html", "fermette-estrie.html", "plex-sherbrooke.html"} else "website"
     text = ensure_social_meta(text, og_type=og_type)
 
@@ -891,8 +998,15 @@ def write_sitemap(listings: list[dict]) -> None:
         (f"{BASE}/jade.html", "0.7"),
         (f"{BASE}/confidentialite.html", "0.3"),
     ]
-    for slug in REGION_META:
-        urls.append((f"{BASE}/regions/{slug}.html", "0.8" if slug in {"sherbrooke", "magog", "bromont", "orford", "north-hatley", "lennoxville", "fleurimont", "les-nations"} else "0.6"))
+    # Every regions/*.html file on disk, plus any slug still listed in REGION_META.
+    # A later sitemap rewrite must not drop a sector URL that is not in the dict yet.
+    high_regions = {"sherbrooke", "magog", "bromont", "orford", "north-hatley", "lennoxville", "fleurimont", "les-nations"}
+    region_slugs = set(REGION_META)
+    regions_dir = ROOT / "regions"
+    if regions_dir.is_dir():
+        region_slugs.update(path.stem for path in regions_dir.glob("*.html"))
+    for slug in region_slugs:
+        urls.append((f"{BASE}/regions/{slug}.html", "0.8" if slug in high_regions else "0.6"))
     for name in ARTICLES:
         urls.append((f"{BASE}/{name}", "0.6"))
     # Product pages published 2026-11-25. Not articles, so a full sitemap rewrite would drop them.
@@ -913,11 +1027,18 @@ def write_sitemap(listings: list[dict]) -> None:
         path = f"{BASE}/{listing['country']}/{listing['province']}/{listing['city']}/{listing['sector']}/{listing['street']}/"
         urls.append((path, "0.8"))
     urls.sort(key=lambda x: x[0])
+    seen_locs: set[str] = set()
+    unique_urls: list[tuple[str, str]] = []
+    for loc, priority in urls:
+        if loc in seen_locs:
+            continue
+        seen_locs.add(loc)
+        unique_urls.append((loc, priority))
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for loc, priority in urls:
+    for loc, priority in unique_urls:
         lines.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{priority}</priority></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
