@@ -11,9 +11,13 @@ Uses data/properties.json (SEO paths) + RE/MAX inscription details to:
 Pass --local-pages to rebuild index.html and maisons-a-vendre/*.html
 from the cards already in proprietes.html, without calling RE/MAX.
 
-Discovery covers every team broker in scripts/team_brokers.py, not only
-Pierre-Olivier's BrokerId. Listings that Centris shows for the team but that
-the RE/MAX inscriptions API does not return are kept via data/centris_pinned.json.
+Discovery covers every team broker in scripts/team_brokers.py: Pierre-Olivier
+Chiasson, Marco De Francesco and Jade Sirois. A co-listed property is stored
+once, keyed by Centris number. Jade's fiche title stays
+« Courtière immobilière résidentielle ». Listings that Centris shows for the
+team but that the RE/MAX inscriptions API does not return are kept via
+data/centris_pinned.json. Two active inscriptions at the same civic address
+(a house and a lot, for example) keep distinct URL slugs.
 
 Listing pages live under /ca/qc/{ville}/{secteur}/{rue}/. Every internal
 link in the template is root-absolute (starts with /) so it still resolves
@@ -33,7 +37,7 @@ from pathlib import Path
 import requests
 
 from centris_listing import detail_for_uls, load_pinned_records, protected_jobs
-from team_brokers import AGENCY_NAME, TEAM_BROKERS
+from team_brokers import AGENCY_NAME, TEAM_BROKERS, TEAM_BY_MEMBER
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "https://chiassondefrancesco.ca"
@@ -564,10 +568,59 @@ def fetch_detail(session: requests.Session, uls: str) -> dict:
     return resp.json()
 
 
-def registry_entry_from_detail(uls: str, detail: dict) -> dict:
+def allocate_street_slug(
+    street: str,
+    city: str,
+    sector: str,
+    uls: str,
+    detail: dict,
+    reserved: dict[str, str],
+) -> str:
+    """Keep a second inscription at the same civic address on its own URL.
+
+    The house stays on the plain slug. A lot (or any later inscription) receives
+    a type suffix, then the Centris number if that suffix is also taken.
+    """
+
+    def free(slug: str) -> bool:
+        listing = {
+            "country": "ca",
+            "province": "qc",
+            "city": city,
+            "sector": sector,
+            "street": slug,
+        }
+        owner = reserved.get(public_path(listing))
+        return owner is None or owner == str(uls)
+
+    if free(street):
+        return street
+    kind = fold_name(listing_kind(detail))
+    if "terrain" in kind:
+        suffix = "terrain"
+    elif "maison" in kind:
+        suffix = "maison"
+    else:
+        suffix = slugify(kind) or "fiche"
+    candidate = f"{street}-{suffix}"
+    if free(candidate):
+        print(f"  distinct slug for ULS {uls}: {candidate} (shared civic address)")
+        return candidate
+    fallback = f"{street}-{uls}"
+    print(f"  distinct slug for ULS {uls}: {fallback} (shared civic address)")
+    return fallback
+
+
+def registry_entry_from_detail(
+    uls: str,
+    detail: dict,
+    reserved: dict[str, str] | None = None,
+) -> dict:
     addr = detail.get("address") or {}
     city, sector = city_and_sector_from_address(addr if isinstance(addr, dict) else {})
     street = street_slug_from_address(addr if isinstance(addr, dict) else {})
+    if reserved is not None:
+        street = allocate_street_slug(street, city, sector, str(uls), detail, reserved)
     kind = listing_kind(detail)
     verb = "à louer" if detail.get("is_rental") else "à vendre"
     short = street_short(detail, {"title": "", "uls": uls})
@@ -661,12 +714,16 @@ def sync_registry_to_live(session: requests.Session, registry: dict) -> list[str
 
     def _append_new(target: list[dict]) -> None:
         known = {str(item["uls"]) for item in target}
+        reserved = {public_path(item): str(item["uls"]) for item in target}
         for uls in live_uls:
             if uls in known:
                 continue
             print(f"adding new listing ULS {uls} to registry…")
             detail = fetch_detail(session, uls)
-            target.append(registry_entry_from_detail(uls, detail))
+            entry = registry_entry_from_detail(uls, detail, reserved)
+            target.append(entry)
+            reserved[public_path(entry)] = uls
+            known.add(uls)
             added.append(uls)
 
     if complete:
@@ -688,9 +745,44 @@ def sync_registry_to_live(session: requests.Session, registry: dict) -> list[str
     return added
 
 
-def render_broker_cards(detail: dict) -> str:
-    """Courtier cards. Centris listings pass listing_brokers; otherwise Pierre-Olivier."""
-    brokers = detail.get("listing_brokers") or [
+def team_broker_card(raw: dict) -> dict:
+    """One courtier card. Team members keep the title published on the site."""
+    member = str(raw.get("member") or raw.get("no_membre") or "").strip()
+    known = TEAM_BY_MEMBER.get(member) or {}
+    role = raw.get("role")
+    api_job = ""
+    if isinstance(role, dict):
+        api_job = (role.get("fr") or "").strip()
+    elif raw.get("job"):
+        api_job = str(raw.get("job")).strip()
+    name = known.get("name") or (raw.get("name") or "")
+    return {
+        "member": member,
+        "name": name,
+        "job": known.get("job") or api_job,
+        "phone": known.get("phone") or raw.get("phone") or raw.get("cell") or "",
+        "profile": known.get("profile") or raw.get("profile") or "",
+    }
+
+
+def brokers_for_page(detail: dict) -> list[dict]:
+    """Inscripteurs, once each. RE/MAX `brokers` and Centris `listing_brokers`."""
+    source = detail.get("listing_brokers") or detail.get("brokers") or []
+    cards: list[dict] = []
+    seen: set[str] = set()
+    for raw in source:
+        if not isinstance(raw, dict):
+            continue
+        card = team_broker_card(raw)
+        key = card["member"] or card["name"].casefold()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        if card["name"]:
+            cards.append(card)
+    if cards:
+        return cards
+    return [
         {
             "name": "Pierre-Olivier Chiasson",
             "job": "Courtier immobilier résidentiel et commercial",
@@ -698,6 +790,11 @@ def render_broker_cards(detail: dict) -> str:
             "phone": "819-919-4631",
         }
     ]
+
+
+def render_broker_cards(detail: dict) -> str:
+    """Courtier cards. Co-listed courtiers appear once, with their site title."""
+    brokers = brokers_for_page(detail)
     chunks: list[str] = []
     for broker in brokers:
         phone = (broker.get("phone") or "").strip()
@@ -1189,6 +1286,16 @@ CATEGORY_HEADING = {
     "Terrain": "Terrains",
 }
 FEATURED_LIMIT = 6
+# Active Estrie sales kept at the front of the homepage featured strip.
+# Match by Centris number, then by street slug if that number is absent.
+# A sold or removed inscription is skipped and the usual ranking fills the slot.
+PINNED_FEATURED: tuple[dict[str, str], ...] = (
+    {
+        "uls": "9012008",
+        "street": "441-chemin-north",
+        "label": "441, chemin North, Austin",
+    },
+)
 CARD_OPEN = (
     '<div class="bg-white rounded-2xl shadow-sm border border-gray-200 '
     'overflow-hidden hover:shadow-xl'
@@ -1363,17 +1470,48 @@ def sherbrooke_sales(items: list[dict]) -> list[dict]:
     return [item for item in items if is_sherbrooke_city(item["city"])]
 
 
+def _featured_rank(item: dict) -> tuple:
+    return (
+        0 if is_sherbrooke_city(item["city"]) else 1,
+        CATEGORY_RANK.get(item["badge"], 9),
+        item["price"],
+        item["fields"]["street"],
+    )
+
+
+def _pinned_featured_item(pool: list[dict], pin: dict[str, str]) -> dict | None:
+    uls = (pin.get("uls") or "").strip()
+    if uls:
+        for item in pool:
+            if str(item["listing"].get("uls") or "") == uls:
+                return item
+    street = (pin.get("street") or "").strip()
+    if not street:
+        return None
+    matches = [item for item in pool if item["listing"].get("street") == street]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
 def featured_sales(items: list[dict]) -> list[dict]:
     pool = estrie_sales(items)
-    pool.sort(
-        key=lambda item: (
-            0 if is_sherbrooke_city(item["city"]) else 1,
-            CATEGORY_RANK.get(item["badge"], 9),
-            item["price"],
-            item["fields"]["street"],
-        )
-    )
-    return pool[:FEATURED_LIMIT]
+    chosen: list[dict] = []
+    used: set[str] = set()
+    for pin in PINNED_FEATURED:
+        item = _pinned_featured_item(pool, pin)
+        if item is None:
+            label = pin.get("label") or pin.get("uls") or pin.get("street") or "pin"
+            print(f"featured pin inactive, skipping {label}")
+            continue
+        uls = str(item["listing"].get("uls") or "")
+        if uls in used:
+            continue
+        chosen.append(item)
+        used.add(uls)
+    rest = [item for item in pool if str(item["listing"].get("uls") or "") not in used]
+    rest.sort(key=_featured_rank)
+    return (chosen + rest)[:FEATURED_LIMIT]
 
 
 def render_featured(items: list[dict]) -> str:
@@ -1515,6 +1653,42 @@ def update_king304_price() -> None:
     print("updated King O 304 price to 1 200$")
 
 
+def grouped_amount(digits: str, sep: str = " ") -> str:
+    rev = digits[::-1]
+    chunks = [rev[i : i + 3][::-1] for i in range(0, len(rev), 3)]
+    return sep.join(reversed(chunks))
+
+
+def patch_published_price(path: Path, detail: dict) -> bool:
+    """Update a stale fiche price in place.
+
+    A full page rewrite would drop addenda and financial sections that are not
+    part of the generated template. Only the JSON-LD amount and the same
+    grouped number in the visible copy change.
+    """
+    if not path.exists():
+        return False
+    live = numeric_price(detail)
+    if not live or live == "0":
+        return False
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r'"price"\s*:\s*"(\d+)"', text)
+    if not match or match.group(1) == live:
+        return False
+    old = match.group(1)
+    updated = text.replace(f'"price": "{old}"', f'"price": "{live}"')
+    for sep in (" ", "\u00a0"):
+        old_shown = grouped_amount(old, sep)
+        new_shown = grouped_amount(live, sep)
+        if old_shown != new_shown and old_shown in updated:
+            updated = updated.replace(old_shown, new_shown)
+    if updated == text:
+        return False
+    path.write_text(updated, encoding="utf-8")
+    print(f"patched price {old} -> {live} in {path.relative_to(ROOT)}")
+    return True
+
+
 def ensure_legacy_redirect(listing: dict) -> None:
     legacy = listing.get("legacyFile")
     if not legacy:
@@ -1574,6 +1748,8 @@ def main() -> int:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(render_detail_page(listing, detail), encoding="utf-8")
             print(f"wrote {dest.relative_to(ROOT)}")
+        else:
+            patch_published_price(dest, detail)
         ensure_legacy_redirect(listing)
 
     rendered = [(listing, card_html(listing, details[listing["uls"]])) for listing in listings]
