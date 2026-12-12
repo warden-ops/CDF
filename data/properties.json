@@ -2,6 +2,18 @@
   "baseUrl": "https://chiassondefrancesco.ca",
   "listings": [
     {
+      "uls": "27516149",
+      "country": "ca",
+      "province": "qc",
+      "city": "sherbrooke",
+      "sector": "saint-elie-d-orford",
+      "street": "6301-ch-de-st-elie",
+      "title": "6301 Ch. de St-Élie, Sherbrooke",
+      "shareTitle": "Résidentielle à vendre à Sherbrooke : 6301 Ch. de St-Élie",
+      "legacyFile": "prop-6301-ch-de-st-elie-sherbrooke-27516149.html",
+      "fallbackImage": "27516149.jpg"
+    },
+    {
       "uls": "9012008",
       "country": "ca",
       "province": "qc",
@@ -180,18 +192,6 @@
       "shareTitle": "Fonds de commerce à vendre à Sherbrooke : 182, Rue Wellington N.",
       "legacyFile": "prop-182-rue-wellington-n-10043722.html",
       "fallbackImage": "182wells.jpg"
-    },
-    {
-      "uls": "27516149",
-      "country": "ca",
-      "province": "qc",
-      "city": "sherbrooke",
-      "sector": "saint-elie-d-orford",
-      "street": "6301-ch-de-st-elie",
-      "title": "6301 Ch. de St-Élie, Sherbrooke",
-      "shareTitle": "Résidentielle à vendre à Sherbrooke : 6301 Ch. de St-Élie",
-      "legacyFile": "prop-6301-ch-de-st-elie-sherbrooke-27516149.html",
-      "fallbackImage": "27516149.jpg"
     }
   ]
 }
