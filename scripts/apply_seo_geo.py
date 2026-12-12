@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -391,6 +392,8 @@ ARTICLES = {
     "article-vendre-acheter-brompton.html": ("2026-08-18", "Jade Sirois", "jade.html"),
     "article-vendre-acheter-val-des-sources.html": ("2026-08-18", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
     "article-vendre-acheter-lac-megantic.html": ("2026-08-18", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
+    "article-acheteur-fetes-janvier-preparer-achat-2027.html": ("2026-11-27", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
+    "article-taxes-municipales-2027-pourquoi-villes-taxent.html": ("2026-11-27", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
 }
 
 BROKERS = {
@@ -783,10 +786,19 @@ def article_json_ld(rel: str, title: str, desc: str, published: str, author: str
         },
         "publisher": {
             "@id": f"{BASE}/#organization",
-            "@type": "Organization",
-            "name": "Équipe Chiasson de Francesco",
+            "@type": ["RealEstateAgent", "LocalBusiness"],
+            "name": "Équipe Chiasson De Francesco",
             "url": BASE + "/",
+            "telephone": "+1-819-919-4631",
             "logo": {"@type": "ImageObject", "url": f"{BASE}/src/assets/logo.png"},
+            "parentOrganization": {
+                "@type": "Organization",
+                "name": "RE/MAX D'ABORD, agence immobilière",
+            },
+            "areaServed": [
+                {"@type": "City", "name": "Sherbrooke"},
+                {"@type": "AdministrativeArea", "name": "Estrie"},
+            ],
         },
         "mainEntityOfPage": {"@type": "WebPage", "@id": f"{BASE}/{rel}"},
         "image": f"{BASE}/src/assets/pierre-olivier-chiasson.webp",
@@ -978,6 +990,68 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
         print(f"updated {rel}")
 
 
+def git_last_commit_dates() -> dict[str, str]:
+    """Repo-relative path -> YYYY-MM-DD of the newest commit that touches it.
+
+    A daily Centris sync rewrites sitemap.xml without editing most HTML files.
+    lastmod must follow the file's git date, not the day the sitemap was regenerated.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "log", "--format=format:%cs", "--name-only"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return {}
+    if result.returncode != 0:
+        return {}
+    dates: dict[str, str] = {}
+    current: str | None = None
+    for line in result.stdout.splitlines():
+        stripped = line.strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stripped):
+            current = stripped
+            continue
+        if stripped and current and stripped not in dates:
+            dates[stripped] = current
+    return dates
+
+
+def existing_sitemap_lastmod() -> dict[str, str]:
+    path = ROOT / "sitemap.xml"
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    return {
+        loc: last
+        for loc, last in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", text)
+    }
+
+
+def loc_to_repo_path(loc: str) -> str:
+    rel = loc.removeprefix(BASE).lstrip("/")
+    if rel == "":
+        return "index.html"
+    if rel.endswith("/"):
+        return rel + "index.html"
+    return rel
+
+
+def lastmod_for(loc: str, git_dates: dict[str, str], previous: dict[str, str]) -> str:
+    repo_path = loc_to_repo_path(loc)
+    if repo_path in git_dates:
+        return git_dates[repo_path]
+    parent = str(Path(repo_path).parent).replace("\\", "/")
+    if parent not in (".", "") and parent in git_dates:
+        return git_dates[parent]
+    if loc in previous:
+        return previous[loc]
+    return TODAY
+
+
 def write_sitemap(listings: list[dict]) -> None:
     urls = [
         (f"{BASE}/", "1.0"),
@@ -990,6 +1064,8 @@ def write_sitemap(listings: list[dict]) -> None:
         (f"{BASE}/fermette-estrie.html", "0.7"),
         (f"{BASE}/chalet-estrie.html", "0.7"),
         (f"{BASE}/plex-a-vendre-sherbrooke.html", "0.7"),
+        (f"{BASE}/duplex-a-vendre-sherbrooke.html", "0.7"),
+        (f"{BASE}/agence-immobiliere-sherbrooke.html", "0.8"),
         (f"{BASE}/plex-sherbrooke.html", "0.7"),
         (f"{BASE}/regions-desservies.html", "0.8"),
         (f"{BASE}/blog.html", "0.7"),
@@ -1034,12 +1110,17 @@ def write_sitemap(listings: list[dict]) -> None:
             continue
         seen_locs.add(loc)
         unique_urls.append((loc, priority))
+    # Read the current sitemap before overwriting it. Git dates win; a missing
+    # history falls back to the lastmod already published, then to today.
+    previous_lastmod = existing_sitemap_lastmod()
+    git_dates = git_last_commit_dates()
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for loc, priority in unique_urls:
-        lines.append(f"  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{priority}</priority></url>")
+        lastmod = lastmod_for(loc, git_dates, previous_lastmod)
+        lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod><priority>{priority}</priority></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote sitemap.xml")
