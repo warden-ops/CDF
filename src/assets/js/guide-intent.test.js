@@ -8,6 +8,7 @@ test('buyer, seller and unknown pages', () => {
   assert.equal(pageIntent('/acheter.html'), 'acheteur');
   assert.equal(pageIntent('/proprietes.html'), 'acheteur');
   assert.equal(pageIntent('/courtier-acheteur-estrie.html'), 'acheteur');
+  assert.equal(pageIntent('/guide-acheteur-estrie.html'), 'acheteur');
   assert.equal(pageIntent('/plex-a-vendre-sherbrooke.html'), 'acheteur');
   assert.equal(pageIntent('/prop-800-rue-tessier-20828105.html'), 'acheteur');
   assert.equal(pageIntent('/ca/qc/sherbrooke/mont-bellevue/800-rue-tessier/'), 'acheteur');

@@ -20,7 +20,8 @@
     'article-contre-offre-quebec': true,
     'article-copropriete-documents-quebec': true,
     'article-droits-mutation-sherbrooke': true,
-    'article-investir-sherbrooke': true
+    'article-investir-sherbrooke': true,
+    'guide-acheteur-estrie': true
   };
 
   var SELLER = {

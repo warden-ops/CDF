@@ -424,6 +424,7 @@
     showError(form, '', null);
     var button = form.querySelector('.cdf-guide-submit');
     if (button) {
+      button.dataset.origLabel = button.textContent;
       button.disabled = true;
       button.textContent = 'Envoi en cours…';
     }
@@ -449,7 +450,7 @@
     } catch (err) {
       if (button) {
         button.disabled = false;
-        button.textContent = 'Recevoir le guide';
+        button.textContent = button.dataset.origLabel;
       }
       showError(form, 'L’envoi n’a pas abouti. Réessayez dans un moment, ou appelez-nous.', null);
     }
@@ -486,8 +487,20 @@
     });
   }
 
+  function dedicatedGuidePresent() {
+    return !!(document.getElementById('telecharger-guide') || document.querySelector('form[data-gp-form]'));
+  }
+
   function start() {
     if (shouldSkip()) return;
+    var dedicated = dedicatedGuidePresent();
+    document.addEventListener('submit', function (event) {
+      var form = event.target;
+      if (!form || !form.classList || !form.classList.contains('cdf-guide-form')) return;
+      event.preventDefault();
+      submitForm(form);
+    });
+    if (dedicated) return;
     if (storageGet(DONE_KEY) === '1' && !previewOpen()) return;
     injectStyle();
     var intent = pageIntent();
@@ -500,12 +513,6 @@
     if (banner && window.MutationObserver) {
       new MutationObserver(syncOffsets).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
     }
-    document.addEventListener('submit', function (event) {
-      var form = event.target;
-      if (!form || !form.classList || !form.classList.contains('cdf-guide-form')) return;
-      event.preventDefault();
-      submitForm(form);
-    });
     document.addEventListener('click', function (event) {
       var jump = event.target && event.target.closest ? event.target.closest('[data-cdf-guide-jump]') : null;
       if (jump) {
