@@ -15,6 +15,7 @@ test('buyer, seller and unknown pages', () => {
   assert.equal(pageIntent('/vendre.html'), 'vendeur');
   assert.equal(pageIntent('/evaluation.html'), 'vendeur');
   assert.equal(pageIntent('/plex-sherbrooke.html'), 'vendeur');
+  assert.equal(pageIntent('/guide-vendeur-estrie.html'), 'vendeur');
   assert.equal(pageIntent('/article-documents-vente-maison.html'), 'vendeur');
   assert.equal(pageIntent('/'), '');
   assert.equal(pageIntent('/index.html'), '');

@@ -40,7 +40,8 @@
     'article-documents-vente-maison': true,
     'article-documents-vente-plex': true,
     'article-documents-vente-terrain': true,
-    'plex-sherbrooke': true
+    'plex-sherbrooke': true,
+    'guide-vendeur-estrie': true
   };
 
   function stemOf(pathname) {
