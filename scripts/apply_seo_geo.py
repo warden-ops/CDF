@@ -394,6 +394,8 @@ ARTICLES = {
     "article-vendre-acheter-lac-megantic.html": ("2026-08-18", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
     "article-acheteur-fetes-janvier-preparer-achat-2027.html": ("2026-11-27", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
     "article-taxes-municipales-2027-pourquoi-villes-taxent.html": ("2026-11-27", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
+    "guide-acheteur-estrie.html": ("2026-12-12", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
+    "guide-vendeur-estrie.html": ("2026-12-12", "Pierre-Olivier Chiasson", "pierre-olivier.html"),
 }
 
 BROKERS = {
@@ -982,7 +984,7 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
                 region_webpage_graph(page_url(path), page_name, found_desc[0] if found_desc else "", sector),
             )
 
-    og_type = "article" if rel.startswith("article-") or rel in {"chalet-estrie.html", "fermette-estrie.html", "plex-sherbrooke.html"} else "website"
+    og_type = "article" if rel.startswith("article-") or rel in {"chalet-estrie.html", "fermette-estrie.html", "plex-sherbrooke.html", "guide-acheteur-estrie.html", "guide-vendeur-estrie.html"} else "website"
     text = ensure_social_meta(text, og_type=og_type)
 
     if text != original:

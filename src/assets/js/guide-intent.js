@@ -20,7 +20,8 @@
     'article-contre-offre-quebec': true,
     'article-copropriete-documents-quebec': true,
     'article-droits-mutation-sherbrooke': true,
-    'article-investir-sherbrooke': true
+    'article-investir-sherbrooke': true,
+    'guide-acheteur-estrie': true
   };
 
   var SELLER = {
@@ -39,7 +40,8 @@
     'article-documents-vente-maison': true,
     'article-documents-vente-plex': true,
     'article-documents-vente-terrain': true,
-    'plex-sherbrooke': true
+    'plex-sherbrooke': true,
+    'guide-vendeur-estrie': true
   };
 
   function stemOf(pathname) {
