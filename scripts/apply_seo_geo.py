@@ -786,10 +786,19 @@ def article_json_ld(rel: str, title: str, desc: str, published: str, author: str
         },
         "publisher": {
             "@id": f"{BASE}/#organization",
-            "@type": "Organization",
-            "name": "Équipe Chiasson de Francesco",
+            "@type": ["RealEstateAgent", "LocalBusiness"],
+            "name": "Équipe Chiasson De Francesco",
             "url": BASE + "/",
+            "telephone": "+1-819-919-4631",
             "logo": {"@type": "ImageObject", "url": f"{BASE}/src/assets/logo.png"},
+            "parentOrganization": {
+                "@type": "Organization",
+                "name": "RE/MAX D'ABORD, agence immobilière",
+            },
+            "areaServed": [
+                {"@type": "City", "name": "Sherbrooke"},
+                {"@type": "AdministrativeArea", "name": "Estrie"},
+            ],
         },
         "mainEntityOfPage": {"@type": "WebPage", "@id": f"{BASE}/{rel}"},
         "image": f"{BASE}/src/assets/pierre-olivier-chiasson.webp",
