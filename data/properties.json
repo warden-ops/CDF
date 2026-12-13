@@ -192,6 +192,18 @@
       "shareTitle": "Fonds de commerce à vendre à Sherbrooke : 182, Rue Wellington N.",
       "legacyFile": "prop-182-rue-wellington-n-10043722.html",
       "fallbackImage": "182wells.jpg"
+    },
+    {
+      "uls": "28676803",
+      "country": "ca",
+      "province": "qc",
+      "city": "magog",
+      "sector": "centre",
+      "street": "25-rue-de-la-pintade",
+      "title": "25 Rue de la Pintade, Magog",
+      "shareTitle": "Résidentielle à vendre à Magog : 25 Rue de la Pintade",
+      "legacyFile": "prop-25-rue-de-la-pintade-magog-28676803.html",
+      "fallbackImage": "28676803.jpg"
     }
   ]
 }

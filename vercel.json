@@ -92,6 +92,11 @@
       "permanent": true
     },
     {
+      "source": "/prop-25-rue-de-la-pintade-magog-28676803.html",
+      "destination": "/ca/qc/magog/centre/25-rue-de-la-pintade/",
+      "permanent": true
+    },
+    {
       "source": "/prop-16-rue-lisee-cookshire-eaton-16447016.html",
       "destination": "/proprietes.html",
       "permanent": true
