@@ -33,6 +33,8 @@ const FIELDS = {
 const ALLOWED_ORIGINS = [
   'https://chiassondefrancesco.ca',
   'https://www.chiassondefrancesco.ca',
+  'https://vendremonplex.com',
+  'https://www.vendremonplex.com',
   'http://localhost:3000',
   'http://localhost:4173',
   'http://localhost:5173',
@@ -47,7 +49,8 @@ function cors(origin) {
     'Access-Control-Allow-Origin': allow ? origin : ALLOWED_ORIGINS[0],
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400'
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin'
   };
 }
 
