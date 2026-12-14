@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T03:50:40.167862+00:00",
+  "generatedAt": "2026-12-14T03:07:55.575657+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -815,7 +815,7 @@
       ],
       "photoCount": 57,
       "ogShareImage": "src/assets/images/proprietes/28676803/og-share.jpg",
-      "publicPath": null
+      "publicPath": "/ca/qc/magog/centre/25-rue-de-la-pintade/"
     }
   ]
 }
