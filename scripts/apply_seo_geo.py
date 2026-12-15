@@ -1042,8 +1042,30 @@ def loc_to_repo_path(loc: str) -> str:
     return rel
 
 
+def article_date_modified(repo_path: str) -> str | None:
+    """Blog articles use the Article JSON-LD dateModified, not the git touch date.
+
+    A Centris sync or a link pass can rewrite the file without changing the
+    editorial date. lastmod has to stay that date.
+    """
+    name = Path(repo_path).name
+    if not name.endswith(".html"):
+        return None
+    if not (name.startswith("article-") or name.startswith("guide-")):
+        return None
+    path = ROOT / repo_path
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', text)
+    return match.group(1) if match else None
+
+
 def lastmod_for(loc: str, git_dates: dict[str, str], previous: dict[str, str]) -> str:
     repo_path = loc_to_repo_path(loc)
+    published = article_date_modified(repo_path)
+    if published:
+        return published
     if repo_path in git_dates:
         return git_dates[repo_path]
     parent = str(Path(repo_path).parent).replace("\\", "/")

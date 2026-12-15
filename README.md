@@ -41,7 +41,9 @@ We use placeholders from https://unsplash.com/
 
 La clé publique est le fichier `a0e74cb6268768dd355b21e257e1eb30.txt` à la racine du site. Il doit rester accessible à `https://chiassondefrancesco.ca/a0e74cb6268768dd355b21e257e1eb30.txt` et ne contenir que la clé.
 
-Aucun ping n'est envoyé depuis le dépôt. Pour signaler une URL après une mise à jour, une requête GET suffit :
+Le fichier de clé est déjà en place. À chaque poussée sur `main`, le workflow `.github/workflows/indexnow.yml` envoie à IndexNow (Bing, Yandex) les URL dont le fichier a changé dans ce commit. Le script `scripts/indexnow.mjs` ne contacte pas IndexNow sans l'argument `--send`, pour éviter un ping depuis un poste local ou une pull request.
+
+Un GET manuel reste possible :
 
 ```
 https://api.indexnow.org/indexnow?url=https%3A%2F%2Fchiassondefrancesco.ca%2F&key=a0e74cb6268768dd355b21e257e1eb30
