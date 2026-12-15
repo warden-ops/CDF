@@ -609,3 +609,111 @@ body:has(#cdf-consent:not([hidden])) .eval-call-wrap {
     transition: none !important;
   }
 }
+
+.eval-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 6.5rem 1.25rem 3.5rem;
+  color: #d5deea;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.eval-copy h1,
+.eval-copy h2,
+.eval-copy h3 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.eval-copy h1 {
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  margin: 0.85rem 0 1.25rem;
+}
+
+.eval-copy h2 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 2.4rem 0 0.9rem;
+}
+
+.eval-copy p {
+  margin: 0 0 1rem;
+}
+
+.eval-copy a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.eval-copy a:hover {
+  color: var(--gold);
+}
+
+.eval-kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eval-faq {
+  margin: 0.5rem 0 0;
+}
+
+.eval-faq dt {
+  margin: 1.15rem 0 0.35rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.eval-faq dd {
+  margin: 0;
+}
+
+.eval-sign {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b7c3d4;
+  font-size: 0.95rem;
+}
+
+#eval-app {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 640px) {
+  .eval-copy {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* The broker card stays with the questionnaire, so the article above remains readable. */
+#eval-app .eval-call-wrap,
+body:has(#cdf-consent:not([hidden])) #eval-app .eval-call-wrap {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  width: auto;
+}
+
+@media (min-width: 640px) {
+  #eval-app .eval-call-wrap,
+  body:has(#cdf-consent:not([hidden])) #eval-app .eval-call-wrap {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 24.5rem;
+  }
+}
