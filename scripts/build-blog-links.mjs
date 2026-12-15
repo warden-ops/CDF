@@ -7,6 +7,7 @@
  * a link until every article has at least 3 inbound internal links from
  * other pages (blog index, region pages, service pages, and these blocks).
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +30,10 @@ const CLUSTERS = [
 ];
 
 const FORBIDDEN = /\b(meilleures?|meilleurs?|garantir|garantit|maximiser|experts?|gratuites?|gratuits?|incontournables?)\b/i;
+const MONTHS = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
 
 export function isBlogArticle(name) {
   return (name.startsWith('article-') || name.startsWith('guide-')) && name.endsWith('.html');
@@ -400,6 +405,116 @@ function upsertLlms(text, section) {
   return `${text.slice(0, optional)}\n\n${section}${text.slice(optional)}`;
 }
 
+export function frenchDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!match) return iso || '';
+  const day = Number(match[3]);
+  const month = MONTHS[Number(match[2]) - 1];
+  if (!month) return iso;
+  return `${day === 1 ? '1er' : String(day)} ${month} ${match[1]}`;
+}
+
+export function contentFingerprint(html) {
+  return html
+    .replace(/<!-- RELATED:START -->[\s\S]*?<!-- RELATED:END -->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<meta[^>]*article:modified_time[^>]*>/gi, '')
+    .replace(/Information à jour le [^.<]+/g, 'Information à jour le')
+    .replace(/Mis à jour le [^.<]+/g, 'Mis à jour le')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function gitShow(root, rev, file) {
+  try {
+    return execFileSync('git', ['show', `${rev}:${file}`], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return '';
+  }
+}
+
+export function lastContentDate(root, file) {
+  const log = execFileSync('git', ['log', '--format=%H %cs', '--', file], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+  if (!log) return '';
+  const commits = log.split('\n').map((line) => {
+    const space = line.indexOf(' ');
+    return { rev: line.slice(0, space), day: line.slice(space + 1) };
+  });
+  for (let i = 0; i < commits.length; i += 1) {
+    const current = contentFingerprint(gitShow(root, commits[i].rev, file));
+    const previous = i + 1 < commits.length
+      ? contentFingerprint(gitShow(root, commits[i + 1].rev, file))
+      : '';
+    if (current !== previous) return commits[i].day;
+  }
+  return commits[commits.length - 1].day;
+}
+
+export function applyModifiedDate(html, from, to) {
+  if (!from || !to || from === to) return html;
+  const fromFr = frenchDate(from);
+  const toFr = frenchDate(to);
+  let next = html.replace(
+    /("dateModified"\s*:\s*")(\d{4}-\d{2}-\d{2})(")/g,
+    (full, open, date, close) => (date === from ? `${open}${to}${close}` : full),
+  );
+  next = next.replace(
+    /(property="article:modified_time"\s+content=")(\d{4}-\d{2}-\d{2})(")/g,
+    (full, open, date, close) => (date === from ? `${open}${to}${close}` : full),
+  );
+  next = next.replaceAll(`Information à jour le ${fromFr}`, `Information à jour le ${toFr}`);
+  next = next.replaceAll(`Mis à jour le ${fromFr}`, `Mis à jour le ${toFr}`);
+  return next;
+}
+
+export function gitFileDate(root, repoPath) {
+  if (!repoPath) return '';
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', repoPath], {
+      cwd: root,
+      encoding: 'utf8',
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : '';
+  } catch {
+    return '';
+  }
+}
+
+function locToRepo(loc) {
+  let path = loc.replace(ORIGIN, '').replace(/^\//, '');
+  if (!path) return 'index.html';
+  if (path.endsWith('/')) path += 'index.html';
+  return path;
+}
+
+export function refreshSitemapDates(xml, root) {
+  return xml.replace(/<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]+<\/lastmod>/g, (full, loc, space) => {
+    const repoPath = locToRepo(loc);
+    const name = repoPath.split('/').pop();
+    let date = '';
+    if (isBlogArticle(name)) {
+      try {
+        const html = readFileSync(join(root, repoPath), 'utf8');
+        date = (articleMeta(html) || {}).dateModified || '';
+      } catch {
+        date = '';
+      }
+    }
+    if (!date) date = gitFileDate(root, repoPath);
+    if (!date) return full;
+    return `<loc>${loc}</loc>${space}<lastmod>${date}</lastmod>`;
+  });
+}
+
 export function updateSitemapLastmod(xml, posts) {
   let next = xml;
   for (const post of posts) {
@@ -442,11 +557,21 @@ export function rebuildLinks(root = ROOT) {
   const plan = planLinks(root);
   assertPlan(plan);
   const byHref = new Map(plan.posts.map((post) => [post.href, post]));
+  const dateChanges = [];
+  for (const post of plan.posts) {
+    const contentDate = lastContentDate(root, post.href);
+    if (contentDate && post.dateModified && contentDate > post.dateModified) {
+      dateChanges.push({ href: post.href, from: post.dateModified, to: contentDate });
+      post.dateModified = contentDate;
+    }
+  }
   let articlesChanged = 0;
   for (const post of plan.posts) {
     const path = join(root, post.href);
     const before = readFileSync(path, 'utf8');
-    let after = ensurePublisher(before);
+    const change = dateChanges.find((item) => item.href === post.href);
+    let after = change ? applyModifiedDate(before, change.from, change.to) : before;
+    after = ensurePublisher(after);
     after = ensureBreadcrumb(after, post);
     after = upsertRelated(after, relatedBlock(post, plan.related.get(post.href), byHref));
     guardStable(before, after, post.href);
@@ -483,7 +608,7 @@ export function rebuildLinks(root = ROOT) {
 
   const sitemapPath = join(root, 'sitemap.xml');
   const sitemapBefore = readFileSync(sitemapPath, 'utf8');
-  const sitemapAfter = updateSitemapLastmod(sitemapBefore, plan.posts);
+  const sitemapAfter = refreshSitemapDates(sitemapBefore, root);
   if (sitemapAfter !== sitemapBefore) writeFileSync(sitemapPath, sitemapAfter);
 
   return {
@@ -492,6 +617,7 @@ export function rebuildLinks(root = ROOT) {
     regionsChanged,
     llmsChanged: llmsAfter !== llmsBefore,
     sitemapChanged: sitemapAfter !== sitemapBefore,
+    dateChanges,
   };
 }
 
@@ -499,4 +625,10 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const result = rebuildLinks();
   console.log(`blog links: ${result.articles} articles, ${result.articlesChanged} pages updated, ${result.regionsChanged} region leads linked`);
+  if (result.dateChanges.length) {
+    console.log('dateModified updates:');
+    for (const change of result.dateChanges) {
+      console.log(`  ${change.href} ${change.from} -> ${change.to}`);
+    }
+  }
 }

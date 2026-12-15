@@ -4,8 +4,12 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  applyModifiedDate,
   chooseRelated,
+  contentFingerprint,
+  frenchDate,
   isBlogArticle,
+  lastContentDate,
   planLinks,
   rebuildLinks,
   topicScore,
@@ -76,6 +80,32 @@ test('IndexNow only keeps public site URLs from changed files', () => {
   assert.equal(isBlogArticle('robots.txt'), false);
 });
 
+test('content date ignores the related block and the modified stamp', () => {
+  const body = '<main><p>Texte du marché.</p></main>';
+  const withBlock = `${body}\n<!-- RELATED:START --><a href="x.html">À lire aussi</a><!-- RELATED:END -->`;
+  const stamped = body.replace('Texte', 'Texte') + '<p>Information à jour le 18 août 2026.</p>';
+  const restamped = body + '<p>Information à jour le 12 décembre 2026.</p>';
+  assert.equal(contentFingerprint(withBlock), contentFingerprint(body));
+  assert.equal(contentFingerprint(stamped), contentFingerprint(restamped));
+  assert.equal(frenchDate('2026-11-01'), '1er novembre 2026');
+  assert.equal(frenchDate('2026-12-12'), '12 décembre 2026');
+  const updated = applyModifiedDate(
+    '<p>Publié le 1er novembre 2026</p><p>Information à jour le 1er novembre 2026.</p><script>{"dateModified": "2026-11-01","datePublished": "2026-11-01"}</script>',
+    '2026-11-01',
+    '2026-12-12',
+  );
+  assert.match(updated, /Publié le 1er novembre 2026/);
+  assert.match(updated, /Information à jour le 12 décembre 2026/);
+  assert.match(updated, /"dateModified": "2026-12-12"/);
+  assert.match(updated, /"datePublished": "2026-11-01"/);
+});
+
+test('sample articles take their last content commit, not today', () => {
+  assert.equal(lastContentDate(root, 'article-declaration-vendeur.html'), '2026-12-12');
+  assert.equal(lastContentDate(root, 'article-notaire-immobilier-quebec.html'), '2026-12-12');
+  assert.equal(lastContentDate(root, 'article-magog-ou-sherbrooke.html'), '2026-12-12');
+});
+
 test('the live blog has no orphan and every article has a related block', () => {
   const first = rebuildLinks(root);
   const second = rebuildLinks(root);
@@ -106,4 +136,11 @@ test('the live blog has no orphan and every article has a related block', () => 
     const escaped = post.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     assert.match(llms, new RegExp(`${escaped}\\): \\S`));
   }
+  const declaration = readFileSync(join(root, 'article-declaration-vendeur.html'), 'utf8');
+  assert.match(declaration, /"dateModified": "2026-12-12"/);
+  const taxes = readFileSync(join(root, 'article-taxes-municipales-2027-pourquoi-villes-taxent.html'), 'utf8');
+  assert.match(taxes, /Publié le 27 novembre 2026/);
+  assert.match(taxes, /Information à jour le 12 décembre 2026/);
+  assert.match(sitemap, /<loc>https:\/\/chiassondefrancesco.ca\/<\/loc><lastmod>2026-12-12<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/chiassondefrancesco.ca\/acheter.html<\/loc><lastmod>2026-12-12<\/lastmod>/);
 });

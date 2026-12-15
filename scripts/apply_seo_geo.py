@@ -1042,6 +1042,49 @@ def loc_to_repo_path(loc: str) -> str:
     return rel
 
 
+def choose_lastmod(
+    article_modified: str | None,
+    git_date: str | None,
+    previous: str | None,
+    today: str,
+) -> str:
+    """lastmod follows a real content change, never the day the sitemap was rewritten.
+
+    Article pages use their Article dateModified (set from the last content
+    commit). Every other page uses the git date of that file. A missing git
+    date, as on a shallow checkout that did not fetch the file's history,
+    keeps the lastmod already published. Today is only for a URL that has
+    neither history nor a previous value.
+    """
+    if article_modified:
+        return article_modified
+    if git_date:
+        return git_date
+    if previous:
+        return previous
+    return today
+
+
+def git_file_date(repo_path: str) -> str | None:
+    """Date of the newest commit that lists this file. Empty when history is shallow."""
+    if not repo_path or repo_path in {".", ""}:
+        return None
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", repo_path],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return None
+    if result.returncode != 0:
+        return None
+    line = result.stdout.strip()
+    return line if re.fullmatch(r"\d{4}-\d{2}-\d{2}", line) else None
+
+
 def article_date_modified(repo_path: str) -> str | None:
     """Blog articles use the Article JSON-LD dateModified, not the git touch date.
 
@@ -1063,17 +1106,16 @@ def article_date_modified(repo_path: str) -> str | None:
 
 def lastmod_for(loc: str, git_dates: dict[str, str], previous: dict[str, str]) -> str:
     repo_path = loc_to_repo_path(loc)
-    published = article_date_modified(repo_path)
-    if published:
-        return published
-    if repo_path in git_dates:
-        return git_dates[repo_path]
-    parent = str(Path(repo_path).parent).replace("\\", "/")
-    if parent not in (".", "") and parent in git_dates:
-        return git_dates[parent]
-    if loc in previous:
-        return previous[loc]
-    return TODAY
+    # Per-file git log wins over the bulk log. The bulk log used to assign one
+    # commit date to every path when history was shallow, and a parent-directory
+    # fallback then stamped that date on pages the sync had not edited.
+    git_date = git_file_date(repo_path) or git_dates.get(repo_path)
+    return choose_lastmod(
+        article_date_modified(repo_path),
+        git_date,
+        previous.get(loc),
+        TODAY,
+    )
 
 
 def write_sitemap(listings: list[dict]) -> None:
@@ -1134,8 +1176,8 @@ def write_sitemap(listings: list[dict]) -> None:
             continue
         seen_locs.add(loc)
         unique_urls.append((loc, priority))
-    # Read the current sitemap before overwriting it. Git dates win; a missing
-    # history falls back to the lastmod already published, then to today.
+    # Keep a published lastmod when this run cannot see a content date for the
+    # page. Do not stamp today onto URLs the sync did not edit.
     previous_lastmod = existing_sitemap_lastmod()
     git_dates = git_last_commit_dates()
     lines = [
