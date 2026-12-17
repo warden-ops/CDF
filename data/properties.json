@@ -204,6 +204,18 @@
       "shareTitle": "Résidentielle à vendre à Magog : 25 Rue de la Pintade",
       "legacyFile": "prop-25-rue-de-la-pintade-magog-28676803.html",
       "fallbackImage": "28676803.jpg"
+    },
+    {
+      "uls": "10465397",
+      "country": "ca",
+      "province": "qc",
+      "city": "sherbrooke",
+      "sector": "mont-bellevue",
+      "street": "418-rue-du-soir-d-hiver",
+      "title": "418 Rue du Soir-d'Hiver, Sherbrooke",
+      "shareTitle": "Résidentielle à vendre à Sherbrooke : 418 Rue du Soir-d'Hiver",
+      "legacyFile": "prop-418-rue-du-soir-d-hiver-sherbrooke-10465397.html",
+      "fallbackImage": "10465397.jpg"
     }
   ]
 }
