@@ -25,10 +25,17 @@
     <meta name="robots" content="noindex">
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://api.leadconnectorhq.com">
+    <link rel="preconnect" href="https://link.msgsndr.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700|Playfair+Display:600,700&amp;display=swap">
 
-<link rel="stylesheet" href="/public/css/site.min.css">
+    <link rel="stylesheet" href="/public/css/site.min.css">
   <link rel="stylesheet" href="/src/assets/cdf-marque.css">
+  <style>
+    .cdf-merci-card { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }
+    .cdf-booking-embed { width: 100%; }
+    .cdf-booking-embed iframe { display: block; width: 100%; min-height: 560px; border: 0; background: #fff; }
+  </style>
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Merci - Chiasson De Francesco">
@@ -51,29 +58,57 @@
         </div>
     </nav>
 
-    <main class="flex-grow flex items-center justify-center py-20 px-6">
-        <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl p-10 md:p-16 text-center border border-gray-100">
-            
-            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
-                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
+    <main class="flex-grow w-full py-10 px-4 sm:px-8">
+        <div class="cdf-merci-card bg-white rounded-3xl shadow-xl p-4 md:p-10 text-center border border-gray-100">
+
+            <div class="max-w-2xl mx-auto">
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+
+                <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-navy mb-6">
+                    Merci !
+                </h1>
+
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    Votre demande a bien été reçue. <br>
+                    Notre équipe analysera votre message et vous contactera dans les plus brefs délais.
+                </p>
             </div>
 
-            <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-navy mb-6">
-                Merci !
-            </h1>
-            
-            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
-                Votre demande a bien été reçue. <br>
-                Notre équipe analysera votre message et vous contactera dans les plus brefs délais.
-            </p>
+            <section class="mt-10 pt-8 border-t border-gray-100" aria-labelledby="rdv-titre">
+                <div class="max-w-2xl mx-auto">
+                    <h2 id="rdv-titre" class="font-heading text-2xl md:text-3xl font-bold text-brand-navy mb-3">
+                        Choisissez un moment pour une première rencontre
+                    </h2>
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+                        Une rencontre de 60 minutes avec un courtier de l'équipe, en personne ou par téléphone, pour parler de votre projet.
+                    </p>
+                </div>
 
-            <div class="space-y-4">
+                <div class="cdf-booking-embed mt-6">
+                    <iframe
+                        src="https://api.leadconnectorhq.com/widget/booking/mOEgoe4hJlDa4OWjKfFE"
+                        style="width: 100%;border:none;overflow: hidden;"
+                        scrolling="no"
+                        id="mOEgoe4hJlDa4OWjKfFE_1766089440000"
+                        title="Calendrier pour une première rencontre de 60 minutes"></iframe>
+                </div>
+
+                <p class="mt-4">
+                    <a href="https://api.leadconnectorhq.com/widget/booking/mOEgoe4hJlDa4OWjKfFE" target="_blank" rel="noopener noreferrer" class="text-brand-red font-medium hover:underline">
+                        Ouvrir le calendrier dans un nouvel onglet
+                    </a>
+                </p>
+            </section>
+
+            <div class="space-y-4 mt-10">
                 <a href="index.html" class="inline-block w-full sm:w-auto px-8 py-4 bg-brand-navy text-white font-bold rounded-xl hover:bg-brand-red transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                     Retour à l'accueil
                 </a>
-                
+
                 <div class="block mt-4">
                     <a href="proprietes.html" class="text-brand-red font-medium hover:underline">
                         Voir nos propriétés en attendant &rarr;
@@ -102,5 +137,6 @@
     </footer>
 
     <script>window.cdfTrackLead && window.cdfTrackLead("ghl_form");</script>
+    <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
 </body>
 </html>
