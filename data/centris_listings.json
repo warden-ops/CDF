@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:19:19.879731+00:00",
+  "generatedAt": "2026-12-19T16:27:54.317477+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -16,14 +16,13 @@
     "agentUrl": "https://www.remax-quebec.com/fr/courtiers-immobiliers/p-o.chiasson",
     "viewAllUrl": "https://www.remax-quebec.com/fr/resultats?BrokerId=24115&Sold=0",
     "fallback": null,
-    "discoveredCount": 18,
+    "discoveredCount": 17,
     "protectedUls": [
       "9012008"
     ],
     "syncLimited": false
   },
   "discoveredUls": [
-    "10043722",
     "10465397",
     "11185705",
     "16190804",
@@ -42,10 +41,20 @@
     "28699947",
     "9012008"
   ],
-  "removedListings": [],
-  "prunedPages": [],
+  "removedListings": [
+    "10043722"
+  ],
+  "prunedPages": [
+    "/home/runner/work/CDF/CDF/ca/qc/sherbrooke/mont-bellevue/182-rue-wellington-n/index.html",
+    "/home/runner/work/CDF/CDF/prop-182-rue-wellington-n-10043722.html",
+    "proprietes.html:/ca/qc/sherbrooke/mont-bellevue/182-rue-wellington-n/"
+  ],
   "maxListings": 30,
-  "removedStale": [],
+  "removedStale": [
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/10043722",
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/10043722.jpg",
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/182wells.jpg"
+  ],
   "listings": [
     {
       "id": "10465397",
@@ -758,11 +767,6 @@
       "photoCount": 13,
       "ogShareImage": "src/assets/images/proprietes/17958008/og-share.jpg",
       "publicPath": "/ca/qc/montreal/ville-marie/1111-rue-st-urbain-local-104/"
-    },
-    {
-      "id": "10043722",
-      "propertyUrl": "https://www.centris.ca/fr/propriete~a-vendre/10043722",
-      "error": "404 Client Error: Not Found for url: https://www.centris.ca/fr/inscription?listingnotfound=10043722"
     },
     {
       "id": "28676803",
