@@ -1,8 +1,10 @@
 {
   "private": true,
   "scripts": {
+    "build:blog": "node scripts/build-blog-index.mjs",
     "build:css": "tailwindcss -i src/tailwind/tailwind.css -o public/css/site.min.css --minify",
-    "test": "node --test api/attribution.test.js src/assets/js/guide-intent.test.js"
+    "build": "npm run build:blog",
+    "test": "node --test api/attribution.test.js src/assets/js/guide-intent.test.js scripts/build-blog-index.test.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
