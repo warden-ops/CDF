@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:27:54.317477+00:00",
+  "generatedAt": "2026-12-20T16:44:24.989991+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -41,20 +41,10 @@
     "28699947",
     "9012008"
   ],
-  "removedListings": [
-    "10043722"
-  ],
-  "prunedPages": [
-    "/home/runner/work/CDF/CDF/ca/qc/sherbrooke/mont-bellevue/182-rue-wellington-n/index.html",
-    "/home/runner/work/CDF/CDF/prop-182-rue-wellington-n-10043722.html",
-    "proprietes.html:/ca/qc/sherbrooke/mont-bellevue/182-rue-wellington-n/"
-  ],
+  "removedListings": [],
+  "prunedPages": [],
   "maxListings": 30,
-  "removedStale": [
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/10043722",
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/10043722.jpg",
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/182wells.jpg"
-  ],
+  "removedStale": [],
   "listings": [
     {
       "id": "10465397",
