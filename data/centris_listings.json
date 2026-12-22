@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:48:23.394629+00:00",
+  "generatedAt": "2026-12-22T18:42:26.016031+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -16,7 +16,7 @@
     "agentUrl": "https://www.remax-quebec.com/fr/courtiers-immobiliers/p-o.chiasson",
     "viewAllUrl": "https://www.remax-quebec.com/fr/resultats?BrokerId=24115&Sold=0",
     "fallback": null,
-    "discoveredCount": 17,
+    "discoveredCount": 16,
     "protectedUls": [
       "9012008"
     ],
@@ -24,7 +24,6 @@
   },
   "discoveredUls": [
     "10465397",
-    "11185705",
     "16190804",
     "16311471",
     "17095739",
@@ -41,10 +40,20 @@
     "28699947",
     "9012008"
   ],
-  "removedListings": [],
-  "prunedPages": [],
+  "removedListings": [
+    "11185705"
+  ],
+  "prunedPages": [
+    "/home/runner/work/CDF/CDF/ca/qc/cookshire-eaton/cookshire/route-108/index.html",
+    "/home/runner/work/CDF/CDF/prop-route-108-cookshire-eaton-cookshire-11185705.html",
+    "proprietes.html:/ca/qc/cookshire-eaton/cookshire/route-108/"
+  ],
   "maxListings": 30,
-  "removedStale": [],
+  "removedStale": [
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/11185705",
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/11185705.jpg",
+    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/route108.jpg"
+  ],
   "listings": [
     {
       "id": "10465397",
@@ -692,26 +701,6 @@
       "photoCount": 4,
       "ogShareImage": "src/assets/images/proprietes/27084256/og-share.jpg",
       "publicPath": "/ca/qc/saint-alexis-des-monts/centre/boul-des-chasseurs/"
-    },
-    {
-      "id": "11185705",
-      "propertyUrl": "https://www.centris.ca/fr/propriete~a-vendre/11185705",
-      "ogTitle": "Terrain &#xE0; vendre &#xE0; Cookshire-Eaton",
-      "ogImage": "https://mspublic.centris.ca/media.ashx?id=ADDD250DE70A2FFDDDDDDDDDD1&t=pi&w=1260&h=1024&sm=c",
-      "price": null,
-      "photos": [
-        "01.jpg",
-        "02.jpg",
-        "03.jpg",
-        "04.jpg",
-        "05.jpg",
-        "06.jpg",
-        "07.jpg",
-        "08.jpg"
-      ],
-      "photoCount": 8,
-      "ogShareImage": "src/assets/images/proprietes/11185705/og-share.jpg",
-      "publicPath": "/ca/qc/cookshire-eaton/cookshire/route-108/"
     },
     {
       "id": "20828105",
