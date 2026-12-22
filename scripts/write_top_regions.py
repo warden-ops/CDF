@@ -348,6 +348,7 @@ def render(page: dict) -> str:
 {ld}
 </script>
 <link rel="stylesheet" href="/public/css/site.min.css">
+<link rel="stylesheet" href="/src/assets/cdf-layout.css">
 </head>
 <body class="antialiased bg-gray-50 text-gray-900 font-body flex flex-col min-h-screen">
   <nav class="py-4 px-6 fixed w-full top-0 z-50 bg-brand-navy shadow-md">
