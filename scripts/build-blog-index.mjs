@@ -323,15 +323,15 @@ function renderCard(post) {
                         ${escText(post.category)}
                     </div>
                 </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <span class="block text-xs text-gray-400 mb-2">${escText(post.dateLabel)}</span>
+                <div class="p-6 flex flex-col flex-grow cdf-blog-card-body">
+                    <span class="cdf-blog-meta block text-xs text-gray-400 mb-2">${escText(post.dateLabel)}</span>
                     <h3 class="font-heading text-xl font-bold text-brand-navy mb-3 leading-tight group-hover:text-brand-red transition-colors">
                         <a href="${escAttr(post.href)}">${escText(post.title)}</a>
                     </h3>
                     <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-grow">
                         ${escText(post.excerpt)}
                     </p>
-                    <a href="${escAttr(post.href)}" class="text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors mt-auto">Lire l'article &rarr;</a>
+                    <a href="${escAttr(post.href)}" class="cdf-blog-cta text-sm font-semibold text-brand-navy hover:text-brand-red transition-colors mt-auto">Lire l'article &rarr;</a>
                 </div>
             </article>`;
 }

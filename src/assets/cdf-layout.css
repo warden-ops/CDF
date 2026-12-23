@@ -1,0 +1,306 @@
+/* Alignement à gauche, proximité et lisibilité.
+   Un seul axe de lecture : titres, introductions, cartes et listes
+   partent du même bord gauche. Les paragraphes gardent une mesure confortable. */
+
+:root {
+  --cdf-measure: 68ch;
+  --cdf-measure-wide: 72ch;
+}
+
+/* --- Pages Tailwind : colonne de lecture alignée sur la nav --- */
+header .max-w-3xl.mx-auto,
+main .max-w-3xl.mx-auto,
+main > .max-w-3xl,
+.gp-brief {
+  max-width: 80rem;
+}
+
+header .max-w-3xl.mx-auto > p,
+header .max-w-3xl.mx-auto > h1,
+main .max-w-3xl p,
+main .max-w-3xl li,
+main .max-w-3xl h1,
+main .max-w-3xl h2,
+main .max-w-3xl h3,
+main .max-w-4xl p,
+main .max-w-4xl li,
+main .max-w-4xl h1,
+main .max-w-4xl h2,
+main .max-w-4xl h3,
+.prose p,
+.prose li {
+  max-width: var(--cdf-measure);
+}
+
+header .max-w-3xl.mx-auto > h1,
+main .max-w-3xl h1,
+main .max-w-4xl h1 {
+  max-width: 28ch;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+
+main .max-w-3xl h2,
+main .max-w-4xl h2 {
+  max-width: 36ch;
+  margin-top: 2.4rem;
+  margin-bottom: 0.55rem;
+  line-height: 1.2;
+}
+
+main .max-w-3xl h2 + p,
+main .max-w-3xl h3 + p,
+main .max-w-4xl h2 + p {
+  margin-top: 0;
+}
+
+main .max-w-3xl .border.rounded-xl,
+main .max-w-3xl table,
+main .max-w-3xl .flex.flex-wrap {
+  max-width: 46rem;
+}
+
+main .max-w-3xl .border.rounded-xl h3 {
+  margin-bottom: 0.35rem;
+}
+
+main .max-w-3xl .border.rounded-xl p {
+  max-width: none;
+}
+
+/* Les sections en mx-auto dans un body flex se rétractent au contenu.
+   Une largeur explicite les recolle sur le même axe que l'en-tête. */
+body.flex.flex-col > section.mx-auto,
+body.flex.flex-col > div.mx-auto,
+body.flex.flex-col > main.mx-auto {
+  width: 100%;
+}
+
+/* --- En-têtes de listes : blogue, propriétés --- */
+.cdf-page-head {
+  text-align: left;
+}
+
+.cdf-page-head h1 {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.cdf-page-head p {
+  max-width: var(--cdf-measure);
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* --- Articles : titre, méta et signature sur le même axe --- */
+.cdf-article-head {
+  text-align: left;
+}
+
+.cdf-article-head h1 {
+  max-width: 28ch;
+  text-align: left;
+}
+
+.cdf-article-meta {
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  text-align: left;
+}
+
+.cdf-article-meta .cdf-meta-sep {
+  display: none;
+}
+
+.cdf-article-meta > div {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.cdf-article-meta .rounded-full {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.cdf-author-card {
+  text-align: left;
+}
+
+/* --- Cartes d'inscriptions Tailwind --- */
+.cdf-listing-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: left;
+  gap: 0;
+}
+
+.cdf-listing-id {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.cdf-listing-id .cdf-listing-kind {
+  margin-top: 0;
+}
+
+.cdf-listing-body .cdf-listing-stats {
+  margin-top: 0.7rem;
+}
+
+.cdf-listing-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.cdf-listing-action .cdf-listing-price {
+  margin: 0;
+  text-align: left;
+}
+
+.cdf-listing-action a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  flex: none;
+  margin-top: 0;
+  padding: 0.55rem 0.9rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --- Cartes du blogue --- */
+.cdf-blog-card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.cdf-blog-card-body .cdf-blog-meta {
+  margin-bottom: 0.35rem;
+}
+
+.cdf-blog-card-body h3 {
+  margin-bottom: 0.4rem;
+}
+
+.cdf-blog-card-body p {
+  margin-bottom: 0.9rem;
+}
+
+.cdf-blog-card-body .cdf-blog-cta {
+  margin-top: auto;
+}
+
+.cdf-newsletter-copy {
+  text-align: left;
+}
+
+.cdf-newsletter-copy p {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 36ch;
+}
+
+/* --- Accueil et pages secteur (CSS maison) --- */
+.hx-below .lead,
+.intro,
+.lead,
+.svc article p,
+.faq details p,
+.feature .bio,
+.intro-grid p {
+  max-width: var(--cdf-measure-wide);
+}
+
+.cards {
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card .b {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title title"
+    "addr addr"
+    "city city"
+    "price cta";
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.12rem 0.75rem;
+  align-items: start;
+  text-align: left;
+  flex: 1;
+}
+
+.card .b h3 { grid-area: title; }
+.card .b p:not(.price):not(.city) { grid-area: addr; }
+.card .b .city { grid-area: city; }
+.card .b .price {
+  grid-area: price;
+  margin-top: 0.65rem;
+  text-align: left;
+  align-self: end;
+}
+.card .b .fiche {
+  grid-area: cta;
+  margin-top: 0.65rem;
+  justify-self: end;
+  align-self: end;
+}
+
+.review {
+  text-align: left;
+}
+
+.review blockquote,
+.review footer {
+  text-align: left;
+}
+
+.duo a,
+.program,
+.person {
+  text-align: left;
+  justify-items: start;
+}
+
+/* --- Confirmation : texte à gauche, icône isolée --- */
+.cdf-thanks {
+  text-align: left;
+}
+
+.cdf-thanks .cdf-thanks-icon {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 699px) {
+  .cdf-listing-action {
+    flex-wrap: wrap;
+  }
+
+  header .max-w-3xl.mx-auto > h1,
+  main .max-w-3xl h1,
+  main .max-w-4xl h1,
+  main .max-w-3xl h2,
+  main .max-w-4xl h2,
+  .cdf-page-head h1,
+  .cdf-article-head h1 {
+    max-width: none;
+  }
+}

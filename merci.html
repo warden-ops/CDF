@@ -31,6 +31,7 @@
 
     <link rel="stylesheet" href="/public/css/site.min.css">
   <link rel="stylesheet" href="/src/assets/cdf-marque.css">
+  <link rel="stylesheet" href="/src/assets/cdf-layout.css">
   <style>
     .cdf-merci-card { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }
     .cdf-booking-embed { width: 100%; }
@@ -59,34 +60,30 @@
     </nav>
 
     <main class="flex-grow w-full py-10 px-4 sm:px-8">
-        <div class="cdf-merci-card bg-white rounded-3xl shadow-xl p-4 md:p-10 text-center border border-gray-100">
+        <div class="cdf-thanks cdf-merci-card bg-white rounded-3xl shadow-xl p-4 md:p-10 text-left border border-gray-100">
 
-            <div class="max-w-2xl mx-auto">
-                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
-                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                </div>
-
-                <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-navy mb-6">
-                    Merci !
-                </h1>
-
-                <p class="text-xl text-gray-600 leading-relaxed">
-                    Votre demande a bien été reçue. <br>
-                    Notre équipe analysera votre message et vous contactera dans les plus brefs délais.
-                </p>
+            <div class="cdf-thanks-icon w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-8 animate-bounce">
+                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
             </div>
 
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-navy mb-6">
+                Merci !
+            </h1>
+
+            <p class="text-xl text-gray-600 leading-relaxed">
+                Votre demande a bien été reçue. <br>
+                Notre équipe analysera votre message et vous contactera dans les plus brefs délais.
+            </p>
+
             <section class="mt-10 pt-8 border-t border-gray-100" aria-labelledby="rdv-titre">
-                <div class="max-w-2xl mx-auto">
-                    <h2 id="rdv-titre" class="font-heading text-2xl md:text-3xl font-bold text-brand-navy mb-3">
-                        Choisissez un moment pour une première rencontre
-                    </h2>
-                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
-                        Une rencontre de 60 minutes avec un courtier de l'équipe, en personne ou par téléphone, pour parler de votre projet.
-                    </p>
-                </div>
+                <h2 id="rdv-titre" class="font-heading text-2xl md:text-3xl font-bold text-brand-navy mb-3">
+                    Choisissez un moment pour une première rencontre
+                </h2>
+                <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+                    Une rencontre de 60 minutes avec un courtier de l'équipe, en personne ou par téléphone, pour parler de votre projet.
+                </p>
 
                 <div class="cdf-booking-embed mt-6">
                     <iframe
