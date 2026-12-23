@@ -1036,6 +1036,7 @@ def render_detail_page(listing: dict, detail: dict) -> str:
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700|Playfair+Display:600,700&amp;display=swap">
   <link rel="stylesheet" href="/public/css/site.min.css">
   <link rel="stylesheet" href="/src/assets/cdf-marque.css">
+  <link rel="stylesheet" href="/src/assets/cdf-layout.css">
 
 <script type="application/ld+json">
 {ld_json}
@@ -1250,13 +1251,17 @@ def card_html(listing: dict, detail: dict) -> str:
           {img_tag}
           <div class="absolute top-4 left-4 {badge_cls} text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">{badge}</div>
         </div>
-        <div class="p-5 flex flex-col flex-grow">
-          <p class="text-brand-red font-bold text-lg">{price}</p>
-          <p class="text-sm font-medium text-brand-navy mt-1">{kind} {verb}</p>
-          <p class="font-heading font-bold text-brand-navy">{street}</p>
-          <p class="text-gray-500 text-sm">{subtitle}</p>
-          {stats}
-          <a href="{path}" class="block w-full text-center bg-gray-50 hover:bg-brand-navy hover:text-white text-brand-navy font-semibold py-2.5 rounded-lg transition-colors mt-auto {btn_pad} text-sm">Voir la fiche</a>
+        <div class="p-5 flex flex-col flex-grow cdf-listing-body">
+          <div class="cdf-listing-id">
+            <p class="cdf-listing-kind text-sm font-medium text-brand-navy">{kind} {verb}</p>
+            <p class="font-heading font-bold text-brand-navy">{street}</p>
+            <p class="text-gray-500 text-sm">{subtitle}</p>
+          </div>
+          {stats.replace('class="flex items-center gap-3 py-2 border-t border-gray-100 text-gray-600 text-sm"', 'class="cdf-listing-stats flex items-center gap-3 py-2 border-t border-gray-100 text-gray-600 text-sm"', 1) if stats else ""}
+          <div class="cdf-listing-action">
+            <p class="text-brand-red font-bold cdf-listing-price text-lg">{price}</p>
+            <a href="{path}" class="bg-gray-50 hover:bg-brand-navy hover:text-white text-brand-navy font-semibold py-2.5 rounded-lg transition-colors text-sm px-3">Voir la fiche</a>
+          </div>
         </div>
       </div>
 """
