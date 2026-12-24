@@ -1377,13 +1377,23 @@ def _field(card: str, pattern: str, label: str) -> str:
 
 
 def card_fields(card: str) -> dict:
+    # PR #85 grouped card content and added cdf-listing-* classes. Price and
+    # kind no longer use the old contiguous class strings the parser expected.
     return {
         "href": _field(card, r'<a href="([^"]+)"', "href"),
         "badge": _field(card, r'tracking-wider shadow-sm">([^<]+)</div>', "badge"),
         "img_src": _field(card, r'<img src="([^"]+)"', "image"),
         "img_alt": _field(card, r'<img src="[^"]+" alt="([^"]*)"', "image alt"),
-        "price_html": _field(card, r'text-brand-red font-bold text-lg">(.*?)</p>', "price"),
-        "kind": _field(card, r'text-sm font-medium text-brand-navy mt-1">([^<]*)</p>', "kind"),
+        "price_html": _field(
+            card,
+            r'<p class="[^"]*(?:cdf-listing-price|text-brand-red font-bold text-lg)[^"]*">(.*?)</p>',
+            "price",
+        ),
+        "kind": _field(
+            card,
+            r'<p class="[^"]*(?:cdf-listing-kind|text-sm font-medium text-brand-navy)[^"]*">([^<]*)</p>',
+            "kind",
+        ),
         "street": _field(card, r'font-heading font-bold text-brand-navy">([^<]*)</p>', "street"),
         "subtitle": _field(card, r'text-gray-500 text-sm">([^<]*)</p>', "subtitle"),
     }
