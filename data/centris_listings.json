@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:42:26.016031+00:00",
+  "generatedAt": "2026-12-24T18:14:33.159152+00:00",
   "scrapeMode": "remax",
   "searchUrl": null,
   "registryPath": "data/properties.json",
@@ -40,20 +40,10 @@
     "28699947",
     "9012008"
   ],
-  "removedListings": [
-    "11185705"
-  ],
-  "prunedPages": [
-    "/home/runner/work/CDF/CDF/ca/qc/cookshire-eaton/cookshire/route-108/index.html",
-    "/home/runner/work/CDF/CDF/prop-route-108-cookshire-eaton-cookshire-11185705.html",
-    "proprietes.html:/ca/qc/cookshire-eaton/cookshire/route-108/"
-  ],
+  "removedListings": [],
+  "prunedPages": [],
   "maxListings": 30,
-  "removedStale": [
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/11185705",
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/11185705.jpg",
-    "/home/runner/work/CDF/CDF/src/assets/images/proprietes/route108.jpg"
-  ],
+  "removedStale": [],
   "listings": [
     {
       "id": "10465397",
