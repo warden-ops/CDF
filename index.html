@@ -310,7 +310,7 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em;font-weight:500}
 .card figure{aspect-ratio:4/3;overflow:hidden;background:#dfe3ea;position:relative}
 .card figure img{width:100%;height:100%;object-fit:cover}
 .card .tag{position:absolute;left:.7rem;top:.7rem;background:var(--red);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .5rem}
-.card .b{padding:1rem 1.1rem 1.2rem;display:grid;gap:.2rem}
+.card .b{padding:1rem 1.1rem 1.2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "addr addr" "city city" "price cta";gap:.12rem .75rem;align-items:end;text-align:left}.card .b h3{grid-area:title}.card .b p:not(.price):not(.city){grid-area:addr}.card .b .city{grid-area:city}.card .b .price{grid-area:price;margin-top:.65rem;text-align:left}.card .b .fiche{grid-area:cta;margin-top:.65rem;justify-self:end;align-self:center}
 .card .mls{color:var(--muted);opacity:1}
 .card h3{font-size:1.05rem;font-family:var(--sans);font-weight:600;color:var(--dark)}
 .card .city{font-size:.85rem;color:var(--muted)}
@@ -319,7 +319,7 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em;font-weight:500}
 #proprietes .head-row{margin-bottom:1.2rem}
 #proprietes .intro{max-width:40rem;margin-top:0}
 #proprietes .cards{margin-top:1.4rem}
-#proprietes .card .fiche{display:inline-block;margin-top:.7rem;font-weight:600;color:var(--dark);text-decoration:underline}
+#proprietes .card .fiche{display:inline-block;margin-top:.65rem;font-weight:600;color:var(--dark);text-decoration:underline}
 #proprietes .listing-links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.1rem;margin-top:1.8rem}
 #proprietes .listing-links a:not(.btn){font-weight:600;color:var(--dark);text-decoration:underline}
 @media (max-width:699px){#proprietes .cards{grid-template-columns:1fr}}
@@ -562,6 +562,7 @@ h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em;font-weight:500}
   ]
 }
 </script>  <script src="/src/assets/js/consent-pixel.js"></script>
+<link href="/src/assets/cdf-layout.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="top">

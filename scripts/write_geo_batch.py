@@ -419,6 +419,7 @@ def page_shell(title: str, desc: str, canonical: str, body: str, ld: dict | None
 
   {ld_html}
 <link rel="stylesheet" href="/public/css/site.min.css">
+<link rel="stylesheet" href="/src/assets/cdf-layout.css">
 </head>
 <body class="antialiased bg-gray-50 text-gray-900 font-body min-h-screen flex flex-col">
 {nav_root()}
