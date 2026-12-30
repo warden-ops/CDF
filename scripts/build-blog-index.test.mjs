@@ -60,11 +60,13 @@ test('Article JSON-LD date is read from graph and from a single node', () => {
 test('the live roll features the newest article page and keeps the rest newest-first', () => {
   const html = readFileSync(join(root, 'blog.html'), 'utf8');
   const plan = planBlog({ root, html });
-  assert.equal(plan.featured.href, 'article-acheteur-fetes-janvier-preparer-achat-2027.html');
-  assert.equal(plan.featured.datePublished, '2026-11-27');
-  assert.equal(plan.list[0].href, 'guide-acheteur-estrie.html');
-  assert.equal(plan.list[1].href, 'guide-vendeur-estrie.html');
-  assert.equal(plan.list[2].href, 'article-taxes-municipales-2027-pourquoi-villes-taxent.html');
+  assert.equal(plan.featured.href, 'article-inspection-preachat-sherbrooke.html');
+  assert.equal(plan.featured.datePublished, '2026-12-30');
+  assert.equal(plan.list[0].href, 'article-offres-multiples-surenchere-sherbrooke.html');
+  assert.equal(plan.list[1].href, 'article-quartiers-sherbrooke-familles.html');
+  assert.equal(plan.list[2].href, 'article-renovations-avant-de-vendre-sherbrooke.html');
+  assert.equal(plan.list[3].href, 'article-vendre-dabord-ou-acheter-dabord-sherbrooke.html');
+  assert.equal(plan.list[4].href, 'article-marche-immobilier-sherbrooke.html');
   assert.ok(plan.list.some((post) => post.href === 'article-previsions-2026.html'));
   assert.equal(plan.list.some((post) => post.href === plan.featured.href), false);
   assert.equal(plan.list.some((post) => post.href.startsWith('article-vendre-acheter-')), false);
@@ -80,8 +82,10 @@ test('the live roll features the newest article page and keeps the rest newest-f
   assert.equal(next.slice(0, featuredAt), html.slice(0, featuredAt));
   const news = 'Ne manquez rien';
   assert.equal(next.slice(next.indexOf(news)), html.slice(html.indexOf(news)));
+  assert.match(next, /<a href="article-inspection-preachat-sherbrooke.html">Inspection préachat à Sherbrooke : les pièges à éviter<\/a>/);
+  assert.match(next, /Inspection préachat à Sherbrooke : les pièges à éviter, le choix de l'inspecteur, la lecture du rapport, le radon et les recours pour un vice caché\./);
   assert.match(next, /<a href="article-acheteur-fetes-janvier-preparer-achat-2027.html">Acheter en 2027 : quoi préparer pendant les Fêtes<\/a>/);
-  assert.match(next, /Par Pierre-Olivier Chiasson/);
+  assert.match(next, /Par Jade Sirois/);
   assert.match(next, /href="article-previsions-2026.html">Prévisions du marché immobilier en Estrie pour 2026<\/a>/);
   assert.match(next, /Budgets 2027 de Sherbrooke et Magog/);
   assert.equal(next.includes('article-vendre-acheter-sherbrooke.html'), true);
