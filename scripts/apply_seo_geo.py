@@ -1085,7 +1085,12 @@ def write_sitemap(listings: list[dict]) -> None:
         region_slugs.update(path.stem for path in regions_dir.glob("*.html"))
     for slug in region_slugs:
         urls.append((f"{BASE}/regions/{slug}.html", "0.8" if slug in high_regions else "0.6"))
-    for name in ARTICLES:
+    # Keep every article-*.html on disk. ARTICLES is the SEO rewrite list and
+    # can lag a newly published post, which previously dropped URLs such as
+    # article-marche-immobilier-sherbrooke.html on the next sitemap rewrite.
+    article_names = set(ARTICLES)
+    article_names.update(path.name for path in ROOT.glob("article-*.html"))
+    for name in sorted(article_names):
         urls.append((f"{BASE}/{name}", "0.6"))
     # Product pages published 2026-11-25. Not articles, so a full sitemap rewrite would drop them.
     for name in (
