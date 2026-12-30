@@ -167,9 +167,9 @@ add({
     "title": "Combien coûte un courtier immobilier à Sherbrooke?",
     "description": "Combien coûte un courtier immobilier à Sherbrooke? Rétribution négociée, taxes, ce qui est inclus et ce qui ne l'est pas. Sources OACIQ et APCIQ.",
     "en_bref": (
-        f"Il n'existe pas de tarif unique. L'{L(OACIQ_RET, 'OACIQ')} indique que la rétribution du courtier se négocie et s'inscrit au contrat de courtage : pourcentage du prix de vente, montant forfaitaire, taux horaire, ou une combinaison. "
+        f"Il n'existe pas de tarif unique : l'{L(OACIQ_RET, 'OACIQ')} indique que la rétribution se négocie et s'inscrit au contrat de courtage, en pourcentage, en forfait, à taux horaire, ou en combinaison. "
         f"Au 3e trimestre 2026, le prix médian d'une unifamiliale dans la Ville de Sherbrooke était de 450 494 $, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
-        "C'est ce prix de vente, une fois convenu, qui sert de base si la rétribution est un pourcentage. Cette page n'affiche aucun pourcentage : il se discute avant de signer."
+        "Si la rétribution est un pourcentage, c'est le prix de vente convenu qui sert de base. Cette page n'affiche aucun pourcentage : il se discute avant de signer."
     ),
     "cta_text": "Avant de parler de rétribution, il faut un prix de vente réaliste. Un avis de valeur marchande, après une visite, donne ce point de départ. La rétribution, elle, se négocie ensuite et s'écrit au contrat.",
     "faq": [

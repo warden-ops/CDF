@@ -199,7 +199,7 @@ add({
     "en_bref": (
         f"Vous pouvez vendre sans courtier, y compris via un service comme DuProprio. Au 3e trimestre 2026, les unifamiliales de la Ville de Sherbrooke se sont vendues en moyenne après 29 jours, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
         f"Avec un courtier, la rétribution se négocie et s'écrit au contrat, selon l'{L(OACIQ_RET, 'OACIQ')}. "
-        "Sans courtier, vous gardez cette rétribution, et vous assumez le prix, les visites, les clauses et le suivi. Le bon choix dépend de votre dossier, de votre temps et de votre connaissance des ventes récentes du secteur."
+        "Sans courtier, vous assumez le prix, les visites, les clauses et le suivi; le choix dépend de votre dossier, de votre temps et des ventes récentes du secteur."
     ),
     "cta_text": "Même si vous pensez vendre sans courtier, un avis de valeur marchande aide à fixer un prix aligné sur les ventes closes. Vous décidez ensuite du mode de vente.",
     "faq": _faq5,
@@ -346,7 +346,7 @@ add({
     "en_bref": (
         f"L'évaluation municipale sert d'abord à calculer les taxes. À Sherbrooke, le rôle 2025-2026-2027 est en vigueur depuis le 1er janvier 2025, et la valeur moyenne d'une résidence unifamiliale y était de 415 677 $, selon la {L(VILLE_ROLE_PDF, 'Ville de Sherbrooke')}. "
         f"Au 3e trimestre 2026, le prix médian de vente d'une unifamiliale dans la Ville était de 450 494 $, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
-        "Ces deux chiffres ne mesurent pas la même chose, ni la même date. La valeur marchande d'une adresse se lit dans les ventes closes récentes, pas dans le compte de taxes seul."
+        "Ces deux chiffres ne mesurent pas la même chose, ni la même date : la valeur marchande d'une adresse se lit dans les ventes closes récentes, pas dans le compte de taxes seul."
     ),
     "cta_text": "Pour connaître la valeur marchande de votre propriété, un avis préparé par un courtier après une visite s'appuie sur des ventes comparables. Ce n'est pas une évaluation agréée, et ce n'est pas le chiffre du rôle.",
     "faq": _faq7,
@@ -420,7 +420,7 @@ add({
     "en_bref": (
         f"Vendre dans un délai raisonnable, au prix que le marché de votre secteur accepte, commence par un prix d'inscription aligné sur des ventes closes. "
         f"Au 3e trimestre 2026, les unifamiliales de la Ville de Sherbrooke se sont vendues en moyenne après 29 jours, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
-        "Un prix trop haut allonge souvent l'affichage. Un dossier incomplet fait échouer des conditions. Cette page ne promet ni un délai ni un prix : elle décrit les leviers que vous contrôlez."
+        "Un prix trop haut allonge souvent l'affichage, et un dossier incomplet fait échouer des conditions. Cette page ne promet ni un délai ni un prix : elle décrit les leviers que vous contrôlez."
     ),
     "cta_text": "Le premier levier est le prix. Un avis de valeur marchande, après une visite, le situe parmi les ventes récentes de votre secteur.",
     "faq": _faq8,
@@ -495,7 +495,7 @@ add({
         f"Pour acheter une première maison à Sherbrooke, commencez par le budget total, pas seulement le prix affiché. "
         f"Au 3e trimestre 2026, le prix médian d'une unifamiliale était de 450 494 $ dans la Ville de Sherbrooke, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
         f"La mise de fonds minimale est de 5 % pour une propriété de 500 000 $ ou moins, selon la {L(SCHL_ASSUR, 'SCHL')}. "
-        f"Ajoutez les droits de mutation, le notaire et l'inspection. Un premier achat admissible en 2026 peut donner droit à un remboursement de taxe de bienvenue jusqu'à 5 875 $."
+        f"Ajoutez les droits de mutation, le notaire et l'inspection; un premier achat admissible en 2026 peut donner droit à un remboursement de taxe de bienvenue jusqu'à 5 875 $, selon {L(FIN_CREDIT, 'Finances Québec')}."
     ),
     "cta_text": "Un courtier acheteur aide à lire les comparables, les déclarations du vendeur et les conditions de l'offre. La préautorisation hypothécaire vient avant les visites sérieuses.",
     "faq": _faq9,
@@ -572,10 +572,9 @@ add({
     "cta_href": "acheter.html",
     "cta_label": "Parler d'un achat",
     "en_bref": (
-        f"Pour un acheteur, la rétribution du courtier se négocie et s'écrit au contrat de courtage achat. L'{L(OACIQ_ACHAT, 'OACIQ')} indique qu'elle n'est pas réglementée. "
-        "Lorsque le vendeur est représenté, une rétribution est souvent offerte en partage au courtier de l'acheteur : l'acheteur peut alors n'avoir rien à payer directement, selon les montants écrits. "
-        f"Au 3e trimestre 2026, le prix médian d'une unifamiliale dans la Ville de Sherbrooke était de 450 494 $, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
-        "Avoir son propre courtier sert à être représenté, pas seulement à ouvrir des portes."
+        f"Pour un acheteur, la rétribution du courtier se négocie et s'écrit au contrat de courtage achat; l'{L(OACIQ_ACHAT, 'OACIQ')} indique qu'elle n'est pas réglementée. "
+        "Lorsque le vendeur est représenté, une rétribution est souvent offerte en partage au courtier de l'acheteur, et l'acheteur peut alors n'avoir rien à payer directement, selon les montants écrits. "
+        f"Au 3e trimestre 2026, le prix médian d'une unifamiliale dans la Ville de Sherbrooke était de 450 494 $, selon l'{L(APCIQ, 'APCIQ par le système Centris')}."
     ),
     "cta_text": "Avant de visiter sérieusement, clarifiez par écrit qui vous représente et comment la rétribution sera payée. Ensuite, la recherche, les visites et l'offre se font avec ce cadre.",
     "faq": _faq10,
