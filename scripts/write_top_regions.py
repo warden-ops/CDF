@@ -4,7 +4,11 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from apply_seo_geo import organization_agent_node, region_area_for_slug
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://chiassondefrancesco.ca"
@@ -286,6 +290,7 @@ def json_ld(page: dict) -> str:
                     for q, a in page["faqs"]
                 ],
             },
+            organization_agent_node(*region_area_for_slug(page["slug"], page["name"])),
         ],
     }
     return json.dumps(graph, ensure_ascii=False, indent=2)
