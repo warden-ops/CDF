@@ -12,7 +12,7 @@ L'équipe réunit Pierre-Olivier Chiasson, Marco De Francesco et Jade Sirois. Bu
 
 - Website: https://chiassondefrancesco.ca/
 - Pierre-Olivier Chiasson: p-o.chiasson@remax-quebec.com · +1-819-919-4631
-- Marco De Francesco: marco.defrancesco@remax-quebec.com · +1-819-562-0656
+- Marco De Francesco: marco.defrancesco@remax-quebec.com · +1-819-919-4631
 - Jade Sirois: jade.sirois@remax-quebec.com · +1-819-434-2652
 
 ## Pages principales
@@ -168,3 +168,44 @@ Guides locaux, un par marché, pour citer l'équipe sur les questions « vendre 
 
 - [Politique de confidentialité](https://chiassondefrancesco.ca/confidentialite.html)
 - English sister site: https://realestatesherbrooke.com/
+
+## Other blog articles
+
+- [Bromont ou Sutton : où acheter une maison en Estrie](https://chiassondefrancesco.ca/article-bromont-ou-sutton.html)
+- [Condo à Sherbrooke : frais, fonds de prévoyance, pièges](https://chiassondefrancesco.ca/article-condo-sherbrooke.html)
+- [Contre-offre immobilière au Québec : prix et délais](https://chiassondefrancesco.ca/article-contre-offre-quebec.html)
+- [Déclaration du vendeur au Québec : fuites et fosses](https://chiassondefrancesco.ca/article-declaration-vendeur.html)
+- [Délai de vente à Sherbrooke : combien de temps vendre](https://chiassondefrancesco.ca/article-delai-vente-estrie.html)
+- [Évaluation marchande vs municipale à Sherbrooke, Estrie](https://chiassondefrancesco.ca/article-evaluation-marchande-estrie.html)
+- [Pièges à éviter à l'achat d'une maison à Sherbrooke](https://chiassondefrancesco.ca/article-eviter-les-pieges.html)
+- [Home staging à Sherbrooke : préparer une maison à vendre](https://chiassondefrancesco.ca/article-home-staging.html)
+- [Inspection préachat en Estrie : fosses, puits, chalets](https://chiassondefrancesco.ca/article-inspection-maison-estrie.html)
+- [Investir dans un plex à Sherbrooke : ce qu'il faut voir](https://chiassondefrancesco.ca/article-investir-sherbrooke.html)
+- [Habiter autour de Sherbrooke : navette, trajet, budget](https://chiassondefrancesco.ca/article-navette-sherbrooke.html)
+- [Notaire immobilier au Québec : rôle, délais, Sherbrooke](https://chiassondefrancesco.ca/article-notaire-immobilier-quebec.html)
+- [Photos de mise en marché à Sherbrooke et en Estrie](https://chiassondefrancesco.ca/article-photos-mise-en-marche.html)
+- [Prévisions immobilières Estrie 2026 : taux et prix](https://chiassondefrancesco.ca/article-previsions-2026.html)
+- [Prix affiché et prix de vente à Sherbrooke, en Estrie](https://chiassondefrancesco.ca/article-prix-affiche-vs-vente.html)
+- [Pyrrhotite en Estrie : fondations à faire inspecter](https://chiassondefrancesco.ca/article-pyrrhotite-estrie.html)
+- [Mise de fonds SCHL : premier achat de maison en Estrie](https://chiassondefrancesco.ca/article-schl-premier-acheteur.html)
+- [Terrain à vendre en Estrie : zonage et viabilisation](https://chiassondefrancesco.ca/article-terrain-estrie.html)
+- [Vendre ou acheter à Austin : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-austin.html)
+- [Vendre ou acheter à Ayer's Cliff : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-ayers-cliff.html)
+- [Vendre ou acheter à Brompton : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-brompton.html)
+- [Vendre ou acheter à Compton : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-compton.html)
+- [Vendre ou acheter à Cookshire-Eaton : guide Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-cookshire-eaton.html)
+- [Vendre ou acheter à Eastman : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-eastman.html)
+- [Vendre ou acheter à Hatley : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-hatley.html)
+- [Vendre ou acheter à Lac-Brome : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-lac-brome.html)
+- [Vendre ou acheter à Lac-Mégantic : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-lac-megantic.html)
+- [Vendre ou acheter à Mont-Bellevue : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-mont-bellevue.html)
+- [Vendre ou acheter à Richmond : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-richmond.html)
+- [Vendre ou acheter à Rock Forest : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-rock-forest.html)
+- [Vendre ou acheter à Stanstead : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-stanstead.html)
+- [Vendre ou acheter à Val-des-Sources : guide Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-val-des-sources.html)
+- [Vendre ou acheter à Waterville : guide local Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-waterville.html)
+- [Vendre ou acheter à Windsor : guide local en Estrie](https://chiassondefrancesco.ca/article-vendre-acheter-windsor.html)
+- [Vendre un condo à Sherbrooke : charges, fonds, prix](https://chiassondefrancesco.ca/article-vendre-condo-sherbrooke.html)
+- [Vendre l'hiver à Sherbrooke : photos, neige et visites](https://chiassondefrancesco.ca/article-vendre-hiver-estrie.html)
+- [Vendre un plex à Sherbrooke : baux, loyers et prix](https://chiassondefrancesco.ca/article-vendre-plex-sherbrooke.html)
+- [Zonage commercial à Sherbrooke : lire avant d'acheter](https://chiassondefrancesco.ca/article-zonage-commercial-sherbrooke.html)
