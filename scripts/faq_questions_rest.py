@@ -178,8 +178,8 @@ add({
 _faq5 = [
     ("Peut-on vendre sans courtier à Sherbrooke?",
      "Oui. La vente sans courtier est permise. Le vendeur assume alors le prix, les visites, les clauses et le suivi jusqu'au notaire."),
-    ("DuProprio remplace-t-il un courtier?",
-     "DuProprio est un service de vente par le propriétaire. Ce n'est pas un courtier titulaire d'un permis de l'OACIQ qui vous représente. Les obligations de déclaration du vendeur et le rôle du notaire demeurent."),
+    ("Un service d'affichage sans courtier remplace-t-il un courtier?",
+     "Un service d'affichage sans courtier permet de vendre par le propriétaire. Ce n'est pas un courtier titulaire d'un permis de l'OACIQ qui vous représente. Les obligations de déclaration du vendeur et le rôle du notaire demeurent."),
     ("La vente sans courtier coûte-t-elle moins cher?",
      "Il n'y a pas de rétribution de courtage. D'autres coûts restent : publicité, photos, documents, temps, et parfois un prix de vente plus bas si le dossier ou le prix demandé sont mal calibrés. Aucun chiffre local publié ne mesure cet écart pour Sherbrooke."),
     ("Faut-il quand même une évaluation?",
@@ -193,11 +193,11 @@ add({
     "slug": "vendre-sans-courtier-sherbrooke.html",
     "author": "po",
     "kicker": "Vendre",
-    "h1": "Vendre sans courtier (DuProprio) ou avec un courtier à Sherbrooke?",
+    "h1": "Vendre sans courtier ou avec un courtier à Sherbrooke?",
     "title": "Vendre sans courtier ou avec un courtier à Sherbrooke?",
-    "description": "Vendre sans courtier (DuProprio) ou avec un courtier à Sherbrooke? Prix, clauses, délais et rétribution. Sources OACIQ et APCIQ, 3e trimestre 2026.",
+    "description": "Vendre sans courtier ou avec un courtier à Sherbrooke? Prix, clauses, délais et rétribution. Sources OACIQ et APCIQ, 3e trimestre 2026.",
     "en_bref": (
-        f"Vous pouvez vendre sans courtier, y compris via un service comme DuProprio. Au 3e trimestre 2026, les unifamiliales de la Ville de Sherbrooke se sont vendues en moyenne après 29 jours, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
+        f"Vous pouvez vendre sans courtier, y compris via un service d'affichage pour vendeurs sans courtier. Au 3e trimestre 2026, les unifamiliales de la Ville de Sherbrooke se sont vendues en moyenne après 29 jours, selon l'{L(APCIQ, 'APCIQ par le système Centris')}. "
         f"Avec un courtier, la rétribution se négocie et s'écrit au contrat, selon l'{L(OACIQ_RET, 'OACIQ')}. "
         "Sans courtier, vous assumez le prix, les visites, les clauses et le suivi; le choix dépend de votre dossier, de votre temps et des ventes récentes du secteur."
     ),
@@ -215,7 +215,7 @@ add({
     ]),
     "body": f"""
       <h2 {H2}>Deux façons de vendre, deux charges de travail</h2>
-      <p {P}>Vendre sans courtier veut dire fixer le prix, diffuser l'annonce, tenir les visites, lire les offres et suivre les conditions jusqu'au notaire. Un service comme DuProprio peut aider à afficher. Il ne remplace pas la lecture des ventes closes, ni la négociation des clauses.</p>
+      <p {P}>Vendre sans courtier veut dire fixer le prix, diffuser l'annonce, tenir les visites, lire les offres et suivre les conditions jusqu'au notaire. Un service d'affichage pour vendeurs sans courtier peut aider à afficher. Il ne remplace pas la lecture des ventes closes, ni la négociation des clauses.</p>
       <p {P}>Vendre avec un courtier veut dire confier ces étapes dans le cadre d'un contrat de courtage, contre une rétribution négociée. L'{L(OACIQ_RET, "OACIQ")} précise que cette rétribution n'a pas de tarif réglementé. Le détail est sur {L("combien-coute-courtier-immobilier-sherbrooke.html", "combien coûte un courtier immobilier à Sherbrooke")}.</p>
       <p {P}>Notre article {L("article-courtier-ou-vente-libre.html", "courtier ou vente libre")} compare les deux voies en Estrie. Cette page répond à la question pour Sherbrooke, avec les chiffres du 3e trimestre 2026.</p>
       <h2 {H2}>Ce que le marché local change</h2>
@@ -774,7 +774,7 @@ HUB_LINKS = [
     ("combien-coute-courtier-immobilier-sherbrooke.html", "Combien coûte un courtier immobilier à Sherbrooke?", "po"),
     ("combien-de-temps-vendre-maison-sherbrooke.html", "Combien de temps pour vendre une maison à Sherbrooke?", "po"),
     ("comment-choisir-courtier-immobilier-sherbrooke.html", "Comment choisir un courtier immobilier à Sherbrooke?", "po"),
-    ("vendre-sans-courtier-sherbrooke.html", "Vendre sans courtier (DuProprio) ou avec un courtier à Sherbrooke?", "po"),
+    ("vendre-sans-courtier-sherbrooke.html", "Vendre sans courtier ou avec un courtier à Sherbrooke?", "po"),
     ("vendre-immeuble-revenus-sherbrooke.html", "Comment vendre un immeuble à revenus ou un multilogement à Sherbrooke?", "marco"),
     ("evaluation-municipale-valeur-marchande-sherbrooke.html", "Évaluation municipale vs valeur marchande à Sherbrooke : quelle différence?", "po"),
     ("vendre-rapidement-bon-prix-sherbrooke.html", "Comment vendre rapidement au bon prix à Sherbrooke?", "po"),
@@ -827,7 +827,7 @@ add({
         <li>{L("combien-coute-courtier-immobilier-sherbrooke.html", "Combien coûte un courtier immobilier à Sherbrooke?")}</li>
         <li>{L("combien-de-temps-vendre-maison-sherbrooke.html", "Combien de temps pour vendre une maison à Sherbrooke?")}</li>
         <li>{L("comment-choisir-courtier-immobilier-sherbrooke.html", "Comment choisir un courtier immobilier à Sherbrooke?")}</li>
-        <li>{L("vendre-sans-courtier-sherbrooke.html", "Vendre sans courtier (DuProprio) ou avec un courtier à Sherbrooke?")}</li>
+        <li>{L("vendre-sans-courtier-sherbrooke.html", "Vendre sans courtier ou avec un courtier à Sherbrooke?")}</li>
         <li>{L("vendre-immeuble-revenus-sherbrooke.html", "Comment vendre un immeuble à revenus ou un multilogement à Sherbrooke?")}</li>
         <li>{L("evaluation-municipale-valeur-marchande-sherbrooke.html", "Évaluation municipale vs valeur marchande à Sherbrooke : quelle différence?")}</li>
         <li>{L("vendre-rapidement-bon-prix-sherbrooke.html", "Comment vendre rapidement au bon prix à Sherbrooke?")}</li>
