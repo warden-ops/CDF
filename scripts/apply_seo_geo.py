@@ -14,6 +14,73 @@ BASE = "https://chiassondefrancesco.ca"
 GA_MEASUREMENT = "G-VBQPR5ZNV0"
 TODAY = date.today().isoformat()
 
+# Same official profiles as the homepage RealEstateAgent JSON-LD.
+ORG_SAME_AS = [
+    "https://www.facebook.com/equipechiassondefrancesco",
+    "https://www.instagram.com/equipechiassondefrancesco",
+    "https://www.linkedin.com/in/marcodefrancesco",
+    "https://www.remax-quebec.com/fr/courtiers-immobiliers/p-o.chiasson",
+    "https://www.remax-quebec.com/fr/courtiers-immobiliers/marco.defrancesco",
+    "https://www.remax-quebec.com/fr/courtiers-immobiliers/jade.sirois",
+    "https://www.centris.ca/fr/courtier-immobilier~jade-sirois~re-max-d-abord-inc./j8023",
+]
+
+# Place name and schema type for regions/*.html areaServed.
+REGION_AREA = {
+    "ascot-corner": ("Ascot Corner", "City"),
+    "austin": ("Austin", "City"),
+    "ayers-cliff": ("Ayer's Cliff", "City"),
+    "bromont": ("Bromont", "City"),
+    "brompton": ("Brompton", "City"),
+    "brompton-rock-forest-saint-elie-deauville": (
+        "Brompton–Rock Forest–Saint-Élie–Deauville",
+        "AdministrativeArea",
+    ),
+    "coaticook": ("Coaticook", "City"),
+    "compton": ("Compton", "City"),
+    "cookshire-eaton": ("Cookshire-Eaton", "City"),
+    "danville": ("Danville", "City"),
+    "deauville": ("Deauville", "City"),
+    "east-angus": ("East Angus", "City"),
+    "eastman": ("Eastman", "City"),
+    "fleurimont": ("Fleurimont", "City"),
+    "hatley": ("Hatley", "City"),
+    "jacques-cartier": ("Jacques-Cartier", "City"),
+    "lac-aylmer": ("Lac Aylmer", "Place"),
+    "lac-brome": ("Lac-Brome", "City"),
+    "lac-massawippi": ("Lac Massawippi", "Place"),
+    "lac-megantic": ("Lac-Mégantic", "City"),
+    "lac-memphremagog": ("Lac Memphrémagog", "Place"),
+    "lennoxville": ("Lennoxville", "City"),
+    "les-nations": ("Les Nations", "City"),
+    "magog": ("Magog", "City"),
+    "milan": ("Milan", "City"),
+    "mont-bellevue": ("Mont-Bellevue", "City"),
+    "north-hatley": ("North Hatley", "City"),
+    "orford": ("Orford", "City"),
+    "richmond": ("Richmond", "City"),
+    "rock-forest": ("Rock Forest", "City"),
+    "saint-denis-de-brompton": ("Saint-Denis-de-Brompton", "City"),
+    "saint-elie": ("Saint-Élie", "City"),
+    "saint-isidore-de-clifton": ("Saint-Isidore-de-Clifton", "City"),
+    "sainte-catherine-de-hatley": ("Sainte-Catherine-de-Hatley", "City"),
+    "sherbrooke": ("Sherbrooke", "City"),
+    "stanstead": ("Stanstead", "City"),
+    "stoke": ("Stoke", "City"),
+    "sutton": ("Sutton", "City"),
+    "val-des-sources": ("Val-des-Sources", "City"),
+    "valcourt": ("Valcourt", "City"),
+    "vieux-nord": ("Vieux-Nord", "City"),
+    "waterville": ("Waterville", "City"),
+    "weedon": ("Weedon", "City"),
+    "windsor": ("Windsor", "City"),
+}
+
+LD_SCRIPT_RE = re.compile(
+    r'(<script type="application/ld\+json">)(.*?)(</script>)',
+    re.S | re.I,
+)
+
 GA_SNIPPET = f'''<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT}"></script>
 <script src="/src/assets/js/ga.js"></script>'''
 CONSENT_PIXEL_TAG = '<script src="/src/assets/js/consent-pixel.js"></script>'
@@ -820,8 +887,193 @@ def fix_root_asset_paths(path: Path, text: str) -> str:
     return text
 
 
+def organization_agent_node(area_name: str, area_type: str = "City") -> dict:
+    """RealEstateAgent node aligned with the homepage organization JSON-LD."""
+    return {
+        "@type": ["RealEstateAgent", "LocalBusiness"],
+        "@id": f"{BASE}/#organization",
+        "name": "Équipe Chiasson De Francesco",
+        "url": f"{BASE}/",
+        "telephone": "+1-819-919-4631",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "157 boul. Jacques-Cartier Sud",
+            "addressLocality": "Sherbrooke",
+            "addressRegion": "QC",
+            "postalCode": "J1J 2Z4",
+            "addressCountry": "CA",
+        },
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{BASE}/src/assets/logo.png",
+            "width": 908,
+            "height": 244,
+        },
+        "sameAs": list(ORG_SAME_AS),
+        "areaServed": {"@type": area_type, "name": area_name},
+    }
+
+
+def region_area_for_slug(slug: str, fallback_name: str = "") -> tuple[str, str]:
+    if slug in REGION_AREA:
+        return REGION_AREA[slug]
+    name = fallback_name.strip() or slug.replace("-", " ").title()
+    return name, "City"
+
+
+def _is_agent_node(node: object) -> bool:
+    if not isinstance(node, dict):
+        return False
+    types = node.get("@type")
+    if isinstance(types, list):
+        return "RealEstateAgent" in types
+    return types == "RealEstateAgent"
+
+
+def _agent_needs_update(node: dict, area_name: str, area_type: str) -> bool:
+    expected = organization_agent_node(area_name, area_type)
+    for key in ("name", "url", "telephone", "address", "logo", "sameAs"):
+        if node.get(key) in (None, "", [], {}):
+            return True
+    area = node.get("areaServed")
+    return area != expected["areaServed"]
+
+
+def _complete_agent_node(node: dict, area_name: str, area_type: str) -> dict:
+    filled = organization_agent_node(area_name, area_type)
+    for key, value in filled.items():
+        current = node.get(key)
+        if current in (None, "", [], {}):
+            node[key] = value
+    if not node.get("sameAs"):
+        node["sameAs"] = list(ORG_SAME_AS)
+    node["areaServed"] = {"@type": area_type, "name": area_name}
+    return node
+
+
+def _graph_nodes(payload: object) -> list:
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict) and isinstance(payload.get("@graph"), list):
+        return payload["@graph"]
+    if isinstance(payload, dict):
+        return [payload]
+    return []
+
+
+def _payload_agent_complete(payload: object, area_name: str, area_type: str) -> bool:
+    agents = [node for node in _graph_nodes(payload) if _is_agent_node(node)]
+    return bool(agents) and all(not _agent_needs_update(node, area_name, area_type) for node in agents)
+
+
+def _ensure_agent_in_payload(payload: object, area_name: str, area_type: str) -> object:
+    if isinstance(payload, list):
+        if any(_is_agent_node(item) for item in payload):
+            return [
+                _complete_agent_node(item, area_name, area_type) if _is_agent_node(item) else item
+                for item in payload
+            ]
+        payload.append(organization_agent_node(area_name, area_type))
+        return payload
+    if not isinstance(payload, dict):
+        return payload
+    graph = payload.get("@graph")
+    if isinstance(graph, list):
+        found = False
+        for item in graph:
+            if _is_agent_node(item):
+                _complete_agent_node(item, area_name, area_type)
+                found = True
+        if not found:
+            graph.append(organization_agent_node(area_name, area_type))
+        return payload
+    if _is_agent_node(payload):
+        return _complete_agent_node(payload, area_name, area_type)
+    return payload
+
+
+def _insert_graph_node(raw: str, node: dict) -> str:
+    """Append a node to an existing @graph without reformatting the rest."""
+    indent_match = re.search(r'\n([ \t]+)"@type"', raw)
+    indent = indent_match.group(1) if indent_match else "    "
+    dumped = json.dumps(node, ensure_ascii=False, indent=2)
+    dumped_indented = "\n".join((indent + line if line else line) for line in dumped.splitlines())
+    stripped = raw.rstrip()
+    brace = stripped.rfind("}")
+    bracket = stripped.rfind("]", 0, brace)
+    if bracket < 0:
+        raise ValueError("JSON-LD @graph closing bracket not found")
+    before = stripped[:bracket].rstrip()
+    line_start = stripped.rfind("\n", 0, bracket) + 1
+    closing_indent = stripped[line_start:bracket]
+    if closing_indent.strip():
+        closing_indent = indent[:-2] if len(indent) >= 2 else ""
+    after = stripped[bracket:]
+    if not before.endswith(","):
+        before += ","
+    inserted = before + "\n" + dumped_indented + "\n" + closing_indent + after
+    if raw.endswith("\n") and not inserted.endswith("\n"):
+        inserted += "\n"
+    json.loads(inserted)
+    return inserted
+
+
+def ensure_region_agent_json_ld(text: str, slug: str, fallback_name: str = "") -> str:
+    """Add or complete RealEstateAgent JSON-LD on a region page."""
+    area_name, area_type = region_area_for_slug(slug, fallback_name)
+
+    def replace(match: re.Match[str]) -> str:
+        raw = match.group(2)
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            return match.group(0)
+        if _payload_agent_complete(payload, area_name, area_type):
+            return match.group(0)
+        agents = [node for node in _graph_nodes(payload) if _is_agent_node(node)]
+        if not agents and isinstance(payload, dict) and isinstance(payload.get("@graph"), list):
+            inserted = _insert_graph_node(raw, organization_agent_node(area_name, area_type))
+            return f"{match.group(1)}{inserted}{match.group(3)}"
+        updated = _ensure_agent_in_payload(payload, area_name, area_type)
+        dumped = json.dumps(updated, ensure_ascii=False, indent=2)
+        return f"{match.group(1)}\n{dumped}\n{match.group(3)}"
+
+    if LD_SCRIPT_RE.search(text):
+        return LD_SCRIPT_RE.sub(replace, text)
+    return text
+
+
+def ensure_agence_same_as(text: str) -> str:
+    """Fill an empty organization sameAs on the Sherbrooke agency page."""
+
+    def replace(match: re.Match[str]) -> str:
+        raw = match.group(2)
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            return match.group(0)
+
+        agents = [node for node in _graph_nodes(payload) if _is_agent_node(node)]
+        if agents and all(node.get("sameAs") for node in agents):
+            return match.group(0)
+
+        def fill(node: object) -> None:
+            if _is_agent_node(node) and not node.get("sameAs"):
+                node["sameAs"] = list(ORG_SAME_AS)
+
+        if isinstance(payload, dict) and isinstance(payload.get("@graph"), list):
+            for item in payload["@graph"]:
+                fill(item)
+        else:
+            fill(payload)
+        dumped = json.dumps(payload, ensure_ascii=False, indent=2)
+        return f"{match.group(1)}\n{dumped}\n{match.group(3)}"
+
+    return LD_SCRIPT_RE.sub(replace, text)
+
+
 def region_webpage_graph(url: str, name: str, description: str, sector: str) -> dict:
-    """WebPage + BreadcrumbList for a sector page. No isPartOf."""
+    """WebPage + BreadcrumbList + RealEstateAgent for a sector page. No isPartOf."""
     page = {
         "@type": "WebPage",
         "@id": url + "#webpage",
@@ -832,6 +1084,8 @@ def region_webpage_graph(url: str, name: str, description: str, sector: str) -> 
     }
     if description:
         page["description"] = description
+    slug = Path(url).stem
+    area_name, area_type = region_area_for_slug(slug, sector)
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -844,6 +1098,7 @@ def region_webpage_graph(url: str, name: str, description: str, sector: str) -> 
                     {"@type": "ListItem", "position": 3, "name": sector, "item": url},
                 ],
             },
+            organization_agent_node(area_name, area_type),
         ],
     }
 
@@ -983,6 +1238,10 @@ def process_file(path: Path, listings_by_uls: dict[str, dict]) -> None:
                 text,
                 region_webpage_graph(page_url(path), page_name, found_desc[0] if found_desc else "", sector),
             )
+        text = ensure_region_agent_json_ld(text, Path(rel).stem)
+
+    if rel == "agence-immobiliere-sherbrooke.html":
+        text = ensure_agence_same_as(text)
 
     og_type = "article" if rel.startswith("article-") or rel in {"chalet-estrie.html", "fermette-estrie.html", "plex-sherbrooke.html", "guide-acheteur-estrie.html", "guide-vendeur-estrie.html"} else "website"
     text = ensure_social_meta(text, og_type=og_type)
