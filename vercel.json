@@ -62,11 +62,6 @@
       "permanent": true
     },
     {
-      "source": "/prop-800z-rue-tessier-sherbrooke-16190804.html",
-      "destination": "/ca/qc/sherbrooke/mont-bellevue/800z-rue-tessier/",
-      "permanent": true
-    },
-    {
       "source": "/prop-1505-1507-rue-st-andre-sherbrooke-19680229.html",
       "destination": "/ca/qc/sherbrooke/mont-bellevue/1505-1507-rue-st-andre/",
       "permanent": true
@@ -74,11 +69,6 @@
     {
       "source": "/prop-boul-des-chasseurs-st-alexis-des-monts-27084256.html",
       "destination": "/ca/qc/saint-alexis-des-monts/centre/boul-des-chasseurs/",
-      "permanent": true
-    },
-    {
-      "source": "/prop-800-rue-tessier-20828105.html",
-      "destination": "/ca/qc/sherbrooke/mont-bellevue/800-rue-tessier/",
       "permanent": true
     },
     {
